@@ -362,3 +362,14 @@ border-spacing:0}
 .btab td{padding:14px 12px;border-top:1px solid #eef0f3;vertical-align:middle}
 .btab tbody tr:first-child td{border-top:0}
 .btab .vend{gap:10px}
+/* 1. 상단 탭: 현재 페이지 표시 */
+.bar .nav a[aria-current=page]{color:var(--green-ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--green)}
+/* 2. 혜택 필터 칩: 가볍게 */
+.filters{gap:8px}
+.filters button{min-height:44px;padding:0 14px;font-size:14px;font-weight:600;background:transparent;border:1px solid #d5dae0;
+color:var(--muted);border-radius:999px}
+.filters button[aria-pressed=true]{background:var(--green-soft);border-color:#bfe6d3;color:var(--green-ink);font-weight:700}
+/* 3. 상세 공식 사이트 버튼: 작고 덜 강조 */
+.hgo,.btn.hgo{min-height:44px;padding:0 16px;font-size:14px;border-radius:10px;background:var(--green-soft);color:var(--green-ink);
+font-weight:700}
+.hgo:hover,.btn.hgo:hover{background:#d6f1e4}

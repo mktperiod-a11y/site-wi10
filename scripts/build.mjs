@@ -197,7 +197,8 @@ function scoreBars(r) {
     + `<div class="wx"><span>${n}회 전</span><span class="xnow">오늘</span></div>`;
 }
 
-function page({ title, desc, body, pre = '', noindex = false, ld = null, script = true, foot = '' }) {
+function page({ title, desc, body, pre = '', noindex = false, ld = null, script = true, foot = '', cur = '' }) {
+  const ac = k => (cur === k ? ' aria-current="page"' : '');
   const csp = "default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; "
     + "object-src 'none'; form-action 'none'; base-uri 'self'";
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8">
@@ -216,8 +217,8 @@ function page({ title, desc, body, pre = '', noindex = false, ld = null, script 
 <link rel="stylesheet" href="${pre}${CSS}">${script ? `<script defer src="${pre}${APP}"></script>` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}</head>
 <body><a class="skip" href="#main">본문 바로가기</a>
-<header class="bar"><div class="wrap"><nav class="nav" aria-label="주요 메뉴"><a href="${pre}./">순위</a>
-<a href="${pre}benefits.html">혜택</a><a href="${pre}method.html">계산 기준</a></nav>
+<header class="bar"><div class="wrap"><nav class="nav" aria-label="주요 메뉴"><a href="${pre}./"${ac('rank')}>순위</a>
+<a href="${pre}benefits.html"${ac('ben')}>혜택</a><a href="${pre}method.html"${ac('method')}>계산 기준</a></nav>
 <a class="brand" href="${pre}./"><img class="mark" src="${pre}favicon.svg" alt="" width="18" height="18">웹하드인덱스</a></div></header>
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap">점수는 공개 지표(웹 트래픽 순위·Google Play 다운로드 구간 등)를
@@ -299,7 +300,7 @@ ${R ? '<h2 class="sec">오늘의 변화</h2>' + board(rows) : ''}
 ${R ? `<h2 class="sec">전체 순위 <small>${rows.length}곳</small></h2>` : ''}<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요.
 <a href="method.html">계산 기준 보기</a></p>${table}${useWeb() && R ? webNote : replayNote()}${R?.pending?.length ? pendNote(R.pending) : ''}
 ${rows.some(r => r.ad) ? adNote : ''}</div>`;
-  write('index.html', page({ title: `${month} 웹하드 순위 · 추천 비교 | 웹하드인덱스`, ld, body,
+  write('index.html', page({ cur: 'rank', title: `${month} 웹하드 순위 · 추천 비교 | 웹하드인덱스`, ld, body,
     desc: `${month} 웹하드 순위를 웹 트래픽과 앱 다운로드 지표로 매일 비교해요. `
       + '업체별 점수 등락과 최근 흐름, 가입 혜택·이벤트를 한 표에서 확인하세요.' }));
 }
@@ -343,7 +344,7 @@ ${r?.ad ? '<p class="adbox"><span class="ad">광고·제휴</span> 이 업체의
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '웹하드 순위', item: '../' },
     { '@type': 'ListItem', position: 2, name: v.name }] };
-  write(`v/${v.id}.html`, page({ pre: '../', ld, body, foot: METRIC_NOTE,
+  write(`v/${v.id}.html`, page({ cur: 'rank', pre: '../', ld, body, foot: METRIC_NOTE,
     title: `${v.name} 웹하드 순위·종합 점수와 가입 혜택 이벤트 | 웹하드인덱스`,
     desc: `${v.name}의 오늘 웹하드 순위와 10점 만점 종합 점수와 어제와 비교한 변화, 최근 순위 흐름, `
       + '웹 트래픽·앱 다운로드 지표와 가입 혜택·이벤트를 한곳에서 확인하세요.' }));
@@ -386,7 +387,7 @@ function benefits() {
 <p class="empty" hidden>조건에 맞는 업체가 없어요.</p>
 <table class="grid btab"><thead><tr><th scope="col">업체</th><th scope="col">가입 혜택</th><th scope="col">이벤트</th></tr></thead>
 <tbody>${rows}</tbody></table></div>`;
-  write('benefits.html', page({ body, title: '웹하드 가입 혜택·이벤트 모음 (업체별 비교) | 웹하드인덱스',
+  write('benefits.html', page({ cur: 'ben', body, title: '웹하드 가입 혜택·이벤트 모음 (업체별 비교) | 웹하드인덱스',
     desc: '웹하드 업체별 가입 혜택과 진행 중인 이벤트를 한 표로 모았어요. 포인트·보너스 단위와 공식 화면 확인 상태를 원문 그대로 보여 드리고, 업체 상세로 바로 이어져요.' }));
 }
 
@@ -411,7 +412,7 @@ function method() {
 <li>등락 색은 오르면 빨강 ▲, 내리면 파랑 ▼이에요.</li></ul></section>
 <section class="card"><h2>자주 묻는 질문</h2><dl class="faq">${faq.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></section>
 </div>`;
-  write('method.html', page({ body, ld, title: '웹하드 순위 계산 기준과 지표 설명, 자주 묻는 질문 | 웹하드인덱스',
+  write('method.html', page({ cur: 'method', body, ld, title: '웹하드 순위 계산 기준과 지표 설명, 자주 묻는 질문 | 웹하드인덱스',
     desc: '웹하드인덱스가 순위를 매기는 방법이에요. 웹 트래픽 순위, 구글 플레이 앱 다운로드 구간을 매일 수집해 10점 만점 종합 점수로 환산하는 과정을 설명합니다.' }));
 }
 
