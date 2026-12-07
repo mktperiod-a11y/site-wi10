@@ -2,7 +2,10 @@ name: 웹하드인덱스 매일 갱신
 
 on:
   schedule:
-    - cron: '17 0 * * *'   # 매일 09:17 KST
+    # GitHub 예약은 늦거나 빠질 수 있어 세 번 걸고, 그날 이미 성공했으면 건너뛴다(should-run.mjs)
+    - cron: '17 0 * * *'   # 09:17 KST
+    - cron: '17 5 * * *'   # 14:17 KST (예비)
+    - cron: '17 11 * * *'  # 20:17 KST (예비)
   workflow_dispatch:
   push:
     branches: [main]
@@ -21,24 +24,37 @@ jobs:
     # 수집·계산·기록. 배포 환경과 분리해 배포가 막혀도 기록은 쌓인다.
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.gate.outputs.skip }}
     steps:
       - uses: actions/checkout@v5
+      - name: 오늘 이미 갱신했는지 확인
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: node scripts/should-run.mjs
       - uses: actions/setup-node@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           node-version: 22
       - run: npm ci
+        if: steps.gate.outputs.skip != 'true'
       - name: 웹 순위 과거 기록 채우기 (없는 날짜만)
+        if: steps.gate.outputs.skip != 'true'
         continue-on-error: true
         run: node scripts/backfill-tranco.mjs
       - name: 지표 수집
+        if: steps.gate.outputs.skip != 'true'
         run: node scripts/collect.mjs
       - name: 순위 계산
+        if: steps.gate.outputs.skip != 'true'
         id: rank
         continue-on-error: true
         env:
           RANK_RECIPE: ${{ secrets.WHI_RANK_RECIPE }}
         run: node scripts/rank/run.mjs
       - name: 수집·계산 기록 저장
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "site-bot"
           git config user.email "site-bot@users.noreply.github.com"
@@ -53,7 +69,7 @@ jobs:
 
   build:
     needs: data
-    if: always() && (needs.data.result == 'success' || needs.data.result == 'skipped')
+    if: always() && (needs.data.result == 'success' || needs.data.result == 'skipped') && needs.data.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
