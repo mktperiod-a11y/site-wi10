@@ -260,3 +260,6 @@ background:var(--surface);padding:0 4px}
 .lchart .ldots circle{fill:var(--surface);stroke:#f2a900;stroke-width:2.5}
 .lchart .lglow{fill:#ffc21a;opacity:.28;stroke:none}
 .lchart .lnow{fill:#ffc21a;stroke:var(--surface);stroke-width:3}
+.aff{display:inline-block;margin-right:6px;font-size:11px;font-weight:700;color:var(--ad);background:var(--ad-bg);
+padding:1px 5px;border-radius:var(--r)}
+.affnote{font-size:12px;color:var(--muted);margin:8px 0 0}

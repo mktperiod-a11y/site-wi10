@@ -26,9 +26,31 @@ for (const f of all.filter(f => f.endsWith('.html'))) {
   const d = s.match(/name="description" content="([^"]*)"/)?.[1] || '';
   if ((d.length < 80 || d.length > 150) && !f.includes('/go/') && !f.endsWith('404.html')) fails.push(`description 길이 ${d.length}: ${f}`);
 }
+// 1-b) 이동 링크(P절): ①제휴 주소 원문·평문 base64가 결과물에 없음 ②data-u가 도착 주소(제휴→공식)로 풀림
+// ③JS 꺼짐 시 공식 주소로 보냄 ④sponsored는 제휴 업체에만. 도착 주소는 아래 브라우저 검사에서 확인.
+const VS = JSON.parse(fs.readFileSync(process.env.VENDORS || 'data/vendors.json', 'utf8'));
+const allText = scan.map(f => fs.readFileSync(f, 'utf8')).join('\n');
+for (const v of VS) {
+  const gp = `${ROOT}/go/${v.id}/index.html`;
+  if (!fs.existsSync(gp)) { fails.push(`이동 페이지 없음: ${v.id}`); continue; }
+  const g = fs.readFileSync(gp, 'utf8'), dest = v.affiliate || v.url;
+  if (v.affiliate && (allText.includes(v.affiliate) || allText.includes(Buffer.from(v.affiliate).toString('base64'))))
+    fails.push(`제휴 주소 원문 노출: ${v.id}`);
+  const enc = g.match(/data-u="([^"]+)"/)?.[1];
+  if (!enc || Buffer.from(enc.split('').reverse().join(''), 'base64').toString() !== dest) fails.push(`이동 주소 불일치: ${v.id}`);
+  if (!g.includes(`<noscript><meta http-equiv="refresh" content="0;url=${v.url}">`)) fails.push(`JS 꺼짐 대체 없음: ${v.id}`);
+  const rels = [...fs.readFileSync(`${ROOT}/index.html`, 'utf8').matchAll(new RegExp(`href="go/${v.id}/" rel="([^"]+)"`, 'g'))];
+  if (!rels.length || rels.some(m => m[1].includes('sponsored') !== !!v.affiliate)) fails.push(`rel 표시 오류: ${v.id}`);
+}
+// 1-c) 파비콘(Q절): 파일 4종과 모든 페이지 연결
+for (const f of ['favicon.ico', 'favicon.svg', 'icon-192.png', 'apple-touch-icon.png']) {
+  if (!fs.existsSync(`${ROOT}/${f}`)) fails.push(`파비콘 파일 없음: ${f}`);
+}
+for (const f of html) { const s = fs.readFileSync(f, 'utf8');
+  if (!['favicon.ico', 'favicon.svg', 'icon-192.png', 'apple-touch-icon.png'].every(x => s.includes(x))) fails.push(`파비콘 연결 누락: ${f}`); }
 // 2) 렌더링
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2',
-  '.svg': 'image/svg+xml', '.png': 'image/png' };
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 const srv = http.createServer((q, s) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
   if (f.endsWith('/')) f += 'index.html';
   fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end();
@@ -55,6 +77,14 @@ for (const w of [360, 390, 768, 1024, 1440]) for (const pg of pages) {
   if (r.big) fails.push(`로고 크기 초과 ${r.big} ${w}px ${pg}`);
   if (r.small) fails.push(`작은 터치 대상 ${r.small} ${w}px ${pg}`);
   if (errs.length) fails.push(`콘솔 오류 ${w}px ${pg}: ${errs[0].slice(0, 80)}`);
+  await p.close();
+}
+// 2-b) 이동 페이지 도착 주소 브라우저 확인
+for (const v of VS) {
+  const p = await b.newPage(); let hit = null;
+  await p.route(u => !u.href.startsWith(`http://localhost:${port}`), rt => { hit = hit || rt.request().url(); rt.abort(); });
+  await p.goto(`http://localhost:${port}/go/${v.id}/`).catch(() => {}); await p.waitForTimeout(300);
+  if (!hit || new URL(hit).host !== new URL(v.affiliate || v.url).host) fails.push(`이동 도착 주소 이상: ${v.id}`);
   await p.close();
 }
 // 3) JS 끔: 순위·변동·갱신 시각이 HTML에 있음

@@ -21,6 +21,7 @@ fs.mkdirSync(`${OUT}/i`, { recursive: true });
 fs.cpSync('assets/fonts', `${OUT}/f`, { recursive: true });
 // 파비콘·앱 아이콘(사이트 심벌과 같은 그림)
 fs.copyFileSync('assets/brand/mark.svg', `${OUT}/favicon.svg`);
+fs.copyFileSync('assets/brand/favicon.ico', `${OUT}/favicon.ico`);
 fs.copyFileSync('assets/brand/og.png', `${OUT}/og.png`);
 // 공유 썸네일 주소는 배포 때 Pages가 알려 주는 주소(BASE_URL)로만 만든다. 없으면 og:image를 넣지 않는다.
 const BASE = (process.env.BASE_URL || '').replace(/\/?$/, '/');
@@ -78,6 +79,10 @@ const brand = (v, href, pre = '') => hasLogo(v)
   ? `<a class="nm wl" href="${href}"><img class="lg-${v.id}" src="${pre}i/l-${v.id}.webp" alt="${esc(v.name)}" `
     + `width="${LOGO[v.id].w}" height="${LOGO[v.id].h}" loading="lazy"></a>`
   : `<span class="vin">${icon(v, pre)}<a class="nm" href="${href}">${esc(v.name)}</a></span>`;
+// 이동 링크: 제휴 주소가 있으면 sponsored와 고지를 자동으로 붙이고, 없으면 뺀다.
+const goHref = (v, pre = '') => `${pre}go/${v.id}/`;
+const goRel = v => (v.affiliate ? 'sponsored nofollow' : 'nofollow');
+const affTag = v => (v.affiliate ? '<span class="aff">제휴</span>' : '');
 const visible = id => (B[id] || [])
   .filter(b => b.status !== 'ended' && !(b.expiresAt && b.expiresAt < todayKst()));
 // display는 원문 단위를 풀어 쓴 표기(예: B → 보너스포인트). 원문 text는 그대로 보존한다.
@@ -205,8 +210,9 @@ function page({ title, desc, body, pre = '', noindex = false, ld = null, script 
 <meta name="twitter:card" content="summary_large_image">${HAS_BASE ? `
 <meta property="og:image" content="${BASE}og.png"><meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630"><meta property="og:image:alt" content="웹하드인덱스 - 웹하드 순위를 매일 공개 지표로 비교해요">` : ''}
+<link rel="icon" href="${pre}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="${pre}favicon.svg" type="image/svg+xml"><link rel="icon" href="${pre}favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="${pre}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="${pre}apple-touch-icon.png"><link rel="icon" href="${pre}icon-192.png" sizes="192x192" type="image/png">
 <link rel="stylesheet" href="${pre}${CSS}">${script ? `<script defer src="${pre}${APP}"></script>` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}</head>
 <body><a class="skip" href="#main">본문 바로가기</a>
@@ -271,13 +277,14 @@ function home() {
 <td><div class="vend"><div>${brand(v, `v/${v.id}.html`)}`
       + `${r.ad ? ' <span class="ad">광고·제휴</span>' : ''}
 <div class="sub">웹 ${webTxt(r)}</div>
-<a class="visit m-only" href="go/${v.id}.html" rel="nofollow">바로가기<span class="sr"> ${esc(v.name)} 공식 사이트</span></a></div></div></td>
+<a class="visit m-only" href="${goHref(v)}" rel="${goRel(v)}">바로가기<span class="sr"> ${esc(v.name)} 공식 사이트</span></a></div></div></td>
 <td class="num sc fl-${cls(sd(r))}">${shown[i]}<small>/10</small><span class="chg c-${cls(sd(r))}">`
       + `${sd(r) ? signed(sd(r), 1) : ''}</span></td>
 <td class="num c-web fl-${cls(webPct(r))}">${webTxt(r)}${webStep(r)}</td>
 <td class="c-sp">${useWeb() ? webSpark(v) : spark(r.scores)}</td>
 <td class="ben c-ben">${b0 ? `<span class="bchip">${benText(b0)}</span>` : '<span class="eq">미확인</span>'}</td>
-<td class="c-go"><a class="visit" href="go/${v.id}.html" rel="nofollow">바로가기<span class="sr"> ${esc(v.name)} 공식 사이트</span></a></td></tr>`;
+<td class="c-go">${affTag(v)}<a class="visit" href="${goHref(v)}" rel="${goRel(v)}">
+바로가기<span class="sr"> ${esc(v.name)} 공식 사이트</span></a></td></tr>`;
   }).join('\n');
   const th = (label, key, c = '') => `<th scope="col" class="num ${c}"${key ? ` data-sort="${key}" aria-sort="none"` : ''}>`
     + `${key ? `<button type="button">${label}</button>` : label}</th>`;
@@ -313,7 +320,8 @@ ${sd(r) ? ` <span class="c-${cls(sd(r))}">${signed(sd(r), 1)}</span>` : ''}</dd>
 <div><dt>웹 순위</dt><dd>${webTxt(r)} ${webStep(r)}</dd></div></dl>`;
   const hero = `<section class="hero"><p class="crumb"><a href="../">순위</a> › ${esc(v.name)}</p>
 <div class="htop"><div class="hid">${mark}<h1>${esc(v.name)}</h1>${r ? `<span class="drk">${r.rank}위</span>` : ''}</div>
-<a class="btn hgo" href="../go/${v.id}.html" rel="nofollow">공식 사이트로 가기</a></div>
+<a class="btn hgo" href="${goHref(v, '../')}" rel="${goRel(v)}">공식 사이트로 가기</a></div>
+${v.affiliate ? '<p class="affnote">이 버튼은 제휴 링크예요. 이용하시면 웹하드인덱스가 수수료를 받을 수 있어요.</p>' : ''}
 ${stats}
 ${r?.ad ? '<p class="adbox"><span class="ad">광고·제휴</span> 이 업체의 오늘 순위에는 운영 기준이 일부 더해졌어요. 참고 순위로 봐 주세요.</p>' : ''}
 <div class="hben"><h2>가입 혜택·이벤트</h2>${benHtml}</div></section>`;
@@ -343,15 +351,21 @@ ${r?.ad ? '<p class="adbox"><span class="ad">광고·제휴</span> 이 업체의
 
 // ── 이동 페이지 (공식 주소는 뒤집은 base64로만) ─────────────
 function goPage(v) {
-  const enc = Buffer.from(v.url).toString('base64').split('').reverse().join('');
+  // 도착 주소: 제휴 주소가 있으면 제휴, 없으면 공식. 소스에는 뒤집은 base64로만 둔다(보안 수단 아님).
+  const dest = v.affiliate || v.url;
+  const enc = Buffer.from(dest).toString('base64').split('').reverse().join('');
   const body = `<div class="wrap narrow"><h1>${esc(v.name)} 공식 사이트로 이동해요</h1>
 <p id="go" data-u="${enc}">잠시만 기다려 주세요…</p>
-<noscript><p>자바스크립트가 꺼져 있어 자동으로 이동할 수 없어요. 자바스크립트를 켠 뒤 다시 시도해 주세요.</p></noscript>
-<p><a href="../v/${v.id}.html">← ${esc(v.name)} 상세로 돌아가기</a></p></div>`;
-  const html = page({ pre: '../', noindex: true, body, script: false, title: `${v.name} 공식 사이트로 이동 | 웹하드인덱스`,
+<noscript><p><a href="${esc(v.url)}" rel="nofollow">${esc(v.name)} 공식 사이트로 이동</a></p></noscript>
+${v.affiliate ? '<p class="affnote">제휴 링크로 이동해요. 이용하시면 웹하드인덱스가 수수료를 받을 수 있어요.</p>' : ''}
+<p><a href="../../v/${v.id}.html">← ${esc(v.name)} 상세로 돌아가기</a></p></div>`;
+  const html = page({ pre: '../../', noindex: true, body, script: false, title: `${v.name} 공식 사이트로 이동 | 웹하드인덱스`,
     desc: `${v.name} 공식 사이트로 이동하는 안내 페이지예요. 자동으로 이동하지 않으면 상세 페이지로 돌아가 주세요.` })
-    .replace('</head>', `<script defer src="../${GO}"></script></head>`);
-  write(`go/${v.id}.html`, html);
+    // JS가 꺼져 있으면 공식 주소로 보낸다(제휴 주소는 쓰지 않음)
+    .replace('</head>', `<noscript><meta http-equiv="refresh" content="0;url=${esc(v.url)}"></noscript>`
+      + `<script defer src="../../${GO}"></script></head>`);
+  fs.mkdirSync(`${OUT}/go/${v.id}`, { recursive: true });
+  write(`go/${v.id}/index.html`, html);
 }
 
 // ── 혜택 모음 ─────────────────────────────────────────
