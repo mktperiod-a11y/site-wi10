@@ -356,7 +356,8 @@ grid-template-areas:"rk mv vend sc" "rk mv ben go"}
 #rank td.mv{display:block!important}}
 #rank td.mv{font-size:13px;font-weight:700}
 /* 순위표 외 표(혜택 모음·계산 기준): 간결형 카드 안의 일반 표 */
-.btab,.card .grid{background:var(--surface);border:1px solid #dfe3e8;border-radius:20px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.btab,.card .grid{background:var(--surface);border:1px solid #dfe3e8;border-radius:20px;overflow:hidden;border-collapse:separate;
+border-spacing:0}
 .btab thead th{background:#fff;color:var(--muted);border-bottom:1px solid #e5e8ec}
 .btab td{padding:14px 12px;border-top:1px solid #eef0f3;vertical-align:middle}
 .btab tbody tr:first-child td{border-top:0}
