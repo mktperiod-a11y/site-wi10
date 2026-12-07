@@ -351,6 +351,7 @@ background:linear-gradient(#e5e8ec,#e5e8ec) no-repeat center top/calc(100% - 48p
 /* 목록: 순위 바로 옆에 칸 변동만 */
 @media (min-width:761px){.grid tbody tr{grid-template-columns:36px 48px 150px minmax(0,1fr) auto auto;
 grid-template-areas:"rk mv vend ben sc go"}}
-@media (max-width:760px){.grid tbody tr{grid-template-columns:28px 36px minmax(0,1fr) auto;grid-template-areas:"rk mv vend sc" "rk mv ben go"}
+@media (max-width:760px){.grid tbody tr{grid-template-columns:28px 36px minmax(0,1fr) auto;
+grid-template-areas:"rk mv vend sc" "rk mv ben go"}
 .grid td.mv{display:block!important}}
 .grid td.mv{font-size:13px;font-weight:700}
