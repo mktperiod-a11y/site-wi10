@@ -6,9 +6,9 @@ const files = (d = ROOT) => fs.readdirSync(d, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? files(path.join(d, e.name)) : [path.join(d, e.name)]);
 const all = files(), html = all.filter(f => f.endsWith('.html'));
 // 1) 금지 문자열: 제외 업체·개인정보 패턴. 값은 출력하지 않고 위치·개수만.
-const banned = ['미투디스크', '파일캐스트', '파일이즈', '애플파일', '스마트파일', '피디팝', '꿀파일',
+const banned = ['미투디스크', '파일캐스트', '파일이즈', '애플파일', '스마트파일', '피디팝', '꿀파일', '티플', 'tple.co.kr',
   'me2disk', 'filecast', 'fileis', 'applefile', 'smartfile', 'pdpop', 'ggulfile'];
-const priv = [/[\w.+-]+@[\w-]+\.[\w.]+/, /github\.com\//i, /\/home\/|\/root\//, /\{\{|__BASE_URL__/];
+const priv = [/\btple\b/, /[\w.+-]+@[\w-]+\.[\w.]+/, /github\.com\//i, /\/home\/|\/root\//, /\{\{|__BASE_URL__/];
 const scan = [...all.filter(f => /\.(html|js|css|txt|xml)$/.test(f) && !f.includes('/f/'))];
 for (const f of scan) {
   const s = fs.readFileSync(f, 'utf8').toLowerCase();

@@ -139,20 +139,6 @@
     "source": "play"
    }
   },
-  "tple": {
-   "web": {
-    "status": "ok",
-    "date": "2026-12-05",
-    "value": 209484,
-    "source": "tranco"
-   },
-   "dl": {
-    "status": "ok",
-    "value": 100000,
-    "label": "100,000+",
-    "source": "play"
-   }
-  },
   "filemaru": {
    "web": {
     "status": "ok",

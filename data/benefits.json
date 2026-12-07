@@ -212,26 +212,6 @@
     "sourceUrl": null
    }
   ],
-  "tple": [
-   {
-    "kind": "join",
-    "text": "본인인증 1,000B",
-    "status": "needs-check",
-    "verifiedAt": null,
-    "expiresAt": null,
-    "conditions": null,
-    "sourceUrl": null
-   },
-   {
-    "kind": "event",
-    "text": "방송 100원 이용",
-    "status": "needs-check",
-    "verifiedAt": null,
-    "expiresAt": null,
-    "conditions": null,
-    "sourceUrl": null
-   }
-  ],
   "filemaru": [
    {
     "kind": "event",
