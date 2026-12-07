@@ -373,3 +373,5 @@ color:var(--muted);border-radius:999px}
 .hgo,.btn.hgo{min-height:44px;padding:0 16px;font-size:14px;border-radius:10px;background:var(--green-soft);color:var(--green-ink);
 font-weight:700}
 .hgo:hover,.btn.hgo:hover{background:#d6f1e4}
+/* 상세 공식 사이트 버튼: 크기·둥글기는 줄인 그대로, 색은 이전(진한 초록 + 흰 글씨) */
+.hgo,.btn.hgo{background:var(--key);color:#fff}.hgo:hover,.btn.hgo:hover{background:#077a50}
