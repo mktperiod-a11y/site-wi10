@@ -296,7 +296,8 @@ function home() {
   const ld = R && { '@context': 'https://schema.org', '@type': 'ItemList', name: `${month} 웹하드 순위`,
     itemListElement: rows.map(r => ({ '@type': 'ListItem', position: r.rank, name: byId(r.id).name, url: `v/${r.id}.html` })) };
   const body = `<div class="wrap">${statusLine()}<h1>${month} 웹하드 순위</h1>
-${R ? '<h2 class="sec">오늘의 변화</h2>' + board(rows) : ''}${R ? `<h2 class="sec">전체 순위 <small>${rows.length}곳</small></h2>` : ''}<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요.
+${R ? '<h2 class="sec">오늘의 변화</h2>' + board(rows) : ''}
+${R ? `<h2 class="sec">전체 순위 <small>${rows.length}곳</small></h2>` : ''}<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요.
 <a href="method.html">계산 기준 보기</a></p>${table}${useWeb() && R ? webNote : replayNote()}${R?.pending?.length ? pendNote(R.pending) : ''}
 ${rows.some(r => r.ad) ? adNote : ''}</div>`;
   write('index.html', page({ title: `${month} 웹하드 순위 · 추천 비교 | 웹하드인덱스`, ld, body,
