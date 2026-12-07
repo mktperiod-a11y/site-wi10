@@ -344,3 +344,7 @@ body,.bar,.foot{background:var(--bg)}
 .grid tbody tr+tr{box-shadow:none;border-radius:0;
 background:linear-gradient(#e5e8ec,#e5e8ec) no-repeat center top/calc(100% - 48px) 1px}
 .grid tbody tr:hover{background-color:#f7f8fa;border-radius:12px}
+/* PC: 혜택을 로고 오른쪽 같은 줄로 */
+@media (min-width:761px){
+.grid tbody tr{grid-template-columns:36px 30px 150px minmax(0,1fr) auto auto;grid-template-areas:"rk mv vend ben sc go"}
+.grid td.c-ben{align-self:center}}
