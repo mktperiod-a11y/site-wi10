@@ -278,8 +278,7 @@ function home() {
       + `${r.ad ? ' <span class="ad">광고·제휴</span>' : ''}
 <div class="sub">웹 ${webTxt(r)}</div>
 <a class="visit m-only" href="${goHref(v)}" rel="${goRel(v)}">바로가기<span class="sr"> ${esc(v.name)} 공식 사이트</span></a></div></div></td>
-<td class="num sc fl-${cls(sd(r))}">${shown[i]}<small>/10</small><span class="chg c-${cls(sd(r))}">`
-      + `${sd(r) ? signed(sd(r), 1) : ''}</span></td>
+<td class="num sc">${shown[i]}<small>/10</small></td>
 <td class="num c-web fl-${cls(webPct(r))}">${webTxt(r)}${webStep(r)}</td>
 <td class="c-sp">${useWeb() ? webSpark(v) : spark(r.scores)}</td>
 <td class="ben c-ben">${b0 ? `<span class="bchip">${benText(b0)}</span>` : '<span class="eq">미확인</span>'}</td>
