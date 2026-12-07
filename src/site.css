@@ -263,3 +263,79 @@ background:var(--surface);padding:0 4px}
 .aff{display:inline-block;margin-right:6px;font-size:11px;font-weight:700;color:var(--ad);background:var(--ad-bg);
 padding:1px 5px;border-radius:var(--r)}
 .affnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+/* ===== v4 간결형(금융앱 스타일): 옅은 회색 바탕 + 둥근 흰 카드, 한 줄에 꼭 필요한 정보만 ===== */
+:root{--bg:#f2f4f6;--surface:#fff;--ink:#191c21;--muted:#6b7380;--line:#eef0f3;--head:#fff;--r:20px;--key:#ffc800;--link:#191c21}
+body{background:var(--bg);font-size:15px}
+.bar{background:var(--bg);border-bottom:0}.bar .nav a{color:var(--muted);font-weight:600}.bar .nav a:hover{color:var(--ink)}
+.status{font-size:13px;padding:14px 4px 0}
+h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:10px 4px 18px}
+.lede{display:none}
+.board{background:var(--surface);color:var(--ink);border:0;border-radius:var(--r);padding:20px 22px;margin:0 0 12px;box-shadow:none}
+.board h2{color:var(--muted);font-size:13px;font-weight:600}.board .first{color:var(--ink)}
+.board .u{color:var(--up)}.board .d{color:var(--down)}.mov a{color:var(--ink)}.mov small{color:var(--muted)}
+.mkt b{font-size:22px}
+/* 순위표를 카드 목록으로 */
+.grid{display:block;background:var(--surface);border:0;border-radius:var(--r);padding:8px 10px;box-shadow:none}
+.grid caption,.grid thead{display:none}
+.grid tbody{display:block}
+.grid tbody tr{display:grid;grid-template-columns:40px 30px minmax(0,1fr) auto auto;
+grid-template-areas:"rk mv vend sc go" "rk mv ben sc go";
+align-items:center;column-gap:10px;padding:14px 12px;border-radius:14px}
+.grid tbody tr+tr td{border-top:0}
+.grid td{display:block;padding:0;border:0;background:none}
+.grid tbody tr:hover td{background:none}.grid tbody tr:hover{background:#f6f7f9}
+.grid td.rk{grid-area:rk;text-align:left;font-size:18px;font-weight:700;color:var(--muted)}
+.grid td.mv{grid-area:mv;font-size:12px}
+.grid td:nth-child(3){grid-area:vend}
+.grid td.sc{grid-area:sc;text-align:right;font-size:20px}
+.grid td.c-web,.grid td.c-sp{display:none}
+.grid td.c-ben{grid-area:ben;max-width:none;display:block}
+.grid td.c-go{grid-area:go}
+.top td,.top td:first-child{padding:0;box-shadow:none;background:none}
+.top .rk span,.top .rk span{background:none;color:var(--ink);font-size:18px;font-weight:800;padding:0;width:auto;height:auto}
+.top .sc{font-size:20px}
+.bchip,.top .bchip{background:none;color:var(--muted);font-weight:500;padding:0;font-size:13px;white-space:normal}
+.top .bchip{color:#9a6b00;font-weight:600}
+.vend .wl img{max-width:120px}
+.sub{display:none!important}
+.chg{display:inline;margin-left:4px;font-size:12px}
+.visit,.visit.m-only{background:#f2f4f6;border:0;color:var(--ink);border-radius:10px;min-height:38px;padding:0 14px;
+font-weight:700;font-size:13px}
+.visit:hover{background:#e7eaee}
+.visit.m-only{display:none!important}
+.note{margin:12px 4px 28px}
+.foot{background:var(--bg);border-top:0}
+@media (max-width:760px){.grid tbody tr{grid-template-columns:28px minmax(0,1fr) auto;
+grid-template-areas:"rk vend sc" "rk ben go";row-gap:6px;padding:14px 8px}
+.grid td.mv{display:none}.grid td.c-go{display:block;justify-self:end}.grid td.c-ben{display:block}
+.vend .wl img{max-width:104px}}
+.wrap{max-width:760px}
+.mov small{display:none}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}.board .m0{grid-column:1/-1}
+/* ===== 키 컬러: 초록 (버튼은 흰 글씨 대비 확보한 깊은 초록) ===== */
+:root{--key:#0a8a5c;--key-ink:#fff;--green:#14b87b;--green-soft:#e7f7ef;--green-ink:#06724b;--link:#06724b;--focus:#0a8a5c}
+.dot{background:var(--green)}
+.btn,.hgo{background:var(--key);color:#fff}.btn:hover,.hgo:hover{background:#077a50}
+.drk{background:var(--green-soft);color:var(--green-ink)}
+.top .bchip{color:var(--green-ink)}
+.top .rk span{color:var(--ink)}
+.grid th[aria-sort=ascending] button::after,.grid th[aria-sort=descending] button::after{color:var(--green-ink)}
+.lchart polyline{stroke:var(--green)}.lchart .ldots circle{stroke:var(--green)}
+.lchart .lglow{fill:var(--green)}.lchart .lnow{fill:var(--green)}
+.wchart polyline,.wchart .wnowl{stroke:var(--green)}.wchart .warea{fill:var(--green)}
+.sbars .bar{background:#bfe9d6}.sbars li.now .bar{background:var(--green)}
+.filters button[aria-pressed=true]{background:var(--key);color:#fff;border-color:var(--key)}
+.ad{color:#7a4a00;background:#fff4dc}
+/* 영역 구분: 바탕을 한 단계 진하게, 카드에 얇은 테두리, 섹션 제목과 넉넉한 간격 */
+:root{--bg:#eceff3}
+body,.bar,.foot{background:var(--bg)}
+.board,.grid,.hero,.card,.ccard,.others{border:1px solid #dfe3e8!important;border-radius:20px}
+.sec{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:30px 4px 10px;color:var(--ink)}
+.sec small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+.board{margin-bottom:0}.board .m0 h2{display:none}
+.dgrid{margin-top:16px;gap:16px}.others{margin-top:16px}
+.hero{margin-top:12px}
+/* 광고 표시: 딱지 대신 작은 회색 글씨 */
+.ad{background:none!important;color:var(--muted)!important;font-weight:500;font-size:11px;padding:0;border:0}
+.adbox{background:none;color:var(--muted);padding:6px 0;font-size:12px;border-top:1px dashed #dfe3e8}
+.grid tbody tr+tr{box-shadow:inset 0 1px 0 #eef0f3;border-radius:0}.grid tbody tr:hover{border-radius:14px}

@@ -141,8 +141,8 @@ function lineSvg(ps, avg, what = '주간 평균 웹 순위', unit = '위') {
   const lx = x(n - 1).toFixed(1), ly = y(ps.at(-1)).toFixed(1);
   return `<svg class="lchart" viewBox="0 0 ${W} ${H}" role="img" `
     + `aria-label="최근 ${n}회 ${what} ${avg.map(r => r.toLocaleString()).join(', ')}${unit}">`
-    + `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc21a" stop-opacity=".4"/>`
-    + `<stop offset="1" stop-color="#ffc21a" stop-opacity="0"/></linearGradient></defs>`
+    + `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b87b" stop-opacity=".4"/>`
+    + `<stop offset="1" stop-color="#14b87b" stop-opacity="0"/></linearGradient></defs>`
     + [0.33, 0.66].map(t => `<line x1="0" x2="${W}" y1="${H * t}" y2="${H * t}"/>`).join('')
     + `<polygon class="larea" points="${area}" fill="url(#${id})"/><polyline points="${pts}"/><g class="ldots">${dots}</g>`
     + `<circle class="lglow" cx="${lx}" cy="${ly}" r="14"/><circle class="lnow" cx="${lx}" cy="${ly}" r="7"/></svg>`;
@@ -225,7 +225,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 </body></html>`;
 }
 const write = (f, html) => fs.writeFileSync(path.join(OUT, f), html);
-const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 업체는 운영 기준을 일부 더한 참고 순위입니다.</p>';
+const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 업체는 운영 기준을 일부 더한 참고 순위예요.</p>';
 
 function statusLine() {
   if (!R) return '<p class="status stale" role="status"><span><span class="dot"></span><b>갱신 준비 중</b></span></p>';
@@ -296,7 +296,7 @@ function home() {
   const ld = R && { '@context': 'https://schema.org', '@type': 'ItemList', name: `${month} 웹하드 순위`,
     itemListElement: rows.map(r => ({ '@type': 'ListItem', position: r.rank, name: byId(r.id).name, url: `v/${r.id}.html` })) };
   const body = `<div class="wrap">${statusLine()}<h1>${month} 웹하드 순위</h1>
-${R ? board(rows) : ''}<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요.
+${R ? '<h2 class="sec">오늘의 변화</h2>' + board(rows) : ''}${R ? `<h2 class="sec">전체 순위 <small>${rows.length}곳</small></h2>` : ''}<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요.
 <a href="method.html">계산 기준 보기</a></p>${table}${useWeb() && R ? webNote : replayNote()}${R?.pending?.length ? pendNote(R.pending) : ''}
 ${rows.some(r => r.ad) ? adNote : ''}</div>`;
   write('index.html', page({ title: `${month} 웹하드 순위 · 추천 비교 | 웹하드인덱스`, ld, body,

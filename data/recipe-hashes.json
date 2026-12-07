@@ -1,1 +1,1 @@
-{"allowed":["61e7f47bbf4725bf00e1ae61fa9ae7ea3ee86a0d01f6916945c20d72d6cd44b4"],"changes":[{"date":"2026-12-01","note":"owner request: display scale 10"}]}
+{"allowed":["61e7f47bbf4725bf00e1ae61fa9ae7ea3ee86a0d01f6916945c20d72d6cd44b4","6387e0eb076d2061ded16a28c40ff853b8509a17d3939a74eb18987ed0cb729e"],"changes":[{"date":"2026-12-01","note":"owner request: display scale 10"},{"date":"2026-12-07","note":"owner request: remove one priority target (transition: old+new allowed)"}]}
