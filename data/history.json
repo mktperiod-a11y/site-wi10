@@ -1362,5 +1362,120 @@
    "geniefile": 2.534,
    "filestar": 2.392
   }
+ },
+ {
+  "at": "2026-12-07T04:46:48.398Z",
+  "status": "ok",
+  "changed": true,
+  "collected": {
+   "ondisk": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "kdisk": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filebogo": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "yesfile": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "wedisk": {
+    "web": "2026-12-06",
+    "dl": "absent"
+   },
+   "filenori": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filekuki": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filesun": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filejo": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filemong": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filemaru": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "ssadafile": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filecity": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "todisk": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "filestar": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "geniefile": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   },
+   "bigfile": {
+    "web": "2026-12-06",
+    "dl": "ok"
+   }
+  },
+  "notes": [],
+  "pending": [],
+  "ranks": {
+   "ondisk": 1,
+   "filesun": 2,
+   "kdisk": 3,
+   "yesfile": 4,
+   "filejo": 5,
+   "filemong": 6,
+   "filebogo": 7,
+   "filemaru": 8,
+   "bigfile": 9,
+   "todisk": 10,
+   "filenori": 11,
+   "filekuki": 12,
+   "ssadafile": 13,
+   "wedisk": 14,
+   "filecity": 15,
+   "geniefile": 16,
+   "filestar": 17
+  },
+  "scores": {
+   "ondisk": 8.529,
+   "filesun": 8.096,
+   "kdisk": 7.098,
+   "yesfile": 7.048,
+   "filejo": 6.514,
+   "filemong": 5.851,
+   "filebogo": 5.475,
+   "filemaru": 5.465,
+   "bigfile": 5.241,
+   "todisk": 5.201,
+   "filenori": 5.175,
+   "filekuki": 4.834,
+   "ssadafile": 3.301,
+   "wedisk": 2.984,
+   "filecity": 2.737,
+   "geniefile": 2.544,
+   "filestar": 2.437
+  }
  }
 ]
