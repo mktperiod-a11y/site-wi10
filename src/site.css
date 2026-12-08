@@ -375,3 +375,45 @@ font-weight:700}
 .hgo:hover,.btn.hgo:hover{background:#d6f1e4}
 /* 상세 공식 사이트 버튼: 크기·둥글기는 줄인 그대로, 색은 이전(진한 초록 + 흰 글씨) */
 .hgo,.btn.hgo{background:var(--key);color:#fff}.hgo:hover,.btn.hgo:hover{background:#077a50}
+/* ===== 간격 통일: 카드 안쪽 --pad, 카드 사이 --gap, 섹션 제목 위아래 고정 ===== */
+:root{--pad:20px;--gap:16px}
+@media (max-width:760px){:root{--pad:16px}}
+h1{margin:12px 4px 0}
+.status{padding:16px 4px 0;margin:0}
+.sec{margin:28px 4px 12px}
+.board,.hero,.card,.ccard,.others{padding:var(--pad)!important;margin:0}
+#rank{padding:6px 8px!important}
+#rank tbody tr,#rank tbody tr+tr{padding:14px calc(var(--pad) - 8px)}
+.hero{margin-top:var(--gap)}
+.dgrid{margin:var(--gap) 0 0;gap:var(--gap)}
+.others{margin-top:var(--gap)}
+.narrow .card+.card,.wrap>.card+.card{margin-top:var(--gap)}
+.narrow h1+.card,.wrap>h1+.card{margin-top:var(--gap)}
+.filters{margin:var(--gap) 0 12px}
+.btab th,.btab td{padding:14px var(--pad)}
+main{padding-bottom:40px}
+.note{margin:12px 4px 0}
+/* 오늘의 변화: 업체 사이 양 끝이 떨어진 미색 선 */
+.mov li{padding:9px 0}
+.mov li+li{background:linear-gradient(#efece4,#efece4) no-repeat center top/calc(100% - 12px) 1px}
+.board h2{margin:0 0 4px}
+/* ===== 모바일 사용성 보강 ===== */
+@media (max-width:760px){
+.home{display:flex;flex-direction:column}.home .status{order:0}.home h1{order:1}.home .rank-sec{order:2}.home .chg-sec{order:3}
+.home h1{font-size:22px}
+.home .rank-sec .sec{margin-top:16px}
+}
+/* 누르기 대상 최소 44px */
+.bar .nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+.visit,.visit.m-only,#rank td.c-go .visit{min-height:44px}
+.mov li{padding:0}.mov a{display:inline-flex;align-items:center;min-height:44px}
+.mov li>span{align-self:center}
+.mov li{align-items:center}
+.wl{min-height:44px}
+/* 12px 미만 글씨 없애기 */
+.mov small,.wd,.ad,.kind,.mvs,.mvs small,.chg,.small,.crumb,.board h2,.wx{font-size:12px}
+.hstats .wd{font-size:12px}
+.vend .nm.wl{display:inline-flex;align-items:center;min-height:44px;padding:0}
+@media (max-width:760px){
+.status{padding-top:10px}.home h1{margin-top:6px}.home .rank-sec .sec{margin:12px 4px 8px}
+#rank tbody tr,#rank tbody tr+tr{padding-top:10px;padding-bottom:10px;row-gap:2px}}

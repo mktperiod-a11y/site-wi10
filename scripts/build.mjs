@@ -231,7 +231,10 @@ const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 �
 function statusLine() {
   if (!R) return '<p class="status stale" role="status"><span><span class="dot"></span><b>갱신 준비 중</b></span></p>';
   // 예정 시각을 3시간 넘기면 늦어진 사실만 짧게 알린다.
-  const stale = Date.now() - new Date(R.nextAt) > 3 * 3600e3;
+  // 다음 예정은 마지막 확인의 KST 날짜 다음 날 09:17 KST로 다시 계산(저장값보다 우선)
+  const kd = new Date(Date.parse(R.checkedAt) + 9 * 3600e3).toISOString().slice(0, 10);
+  const nextAt = new Date(Date.parse(`${kd}T00:17:00Z`) + 864e5);
+  const stale = Date.now() - nextAt > 3 * 3600e3;
   return `<p class="status${stale ? ' stale' : ''}"><span><span class="dot"></span>마지막 갱신 `
     + `<b><time datetime="${R.updatedAt}" data-rel>${kst(R.updatedAt)}</time></b></span>`
     + `${stale ? '<span><b>갱신이 늦어지고 있어요</b></span>' : ''}</p>`;
@@ -295,11 +298,13 @@ function home() {
 <th scope="col" class="c-go"><span class="sr">공식 사이트</span></th></tr></thead><tbody>${trs}</tbody></table>`;
   const ld = R && { '@context': 'https://schema.org', '@type': 'ItemList', name: `${month} 웹하드 순위`,
     itemListElement: rows.map(r => ({ '@type': 'ListItem', position: r.rank, name: byId(r.id).name, url: `v/${r.id}.html` })) };
-  const body = `<div class="wrap">${statusLine()}<h1>${month} 웹하드 순위</h1>
-${R ? '<h2 class="sec">오늘의 변화</h2>' + board(rows) : ''}
-${R ? `<h2 class="sec">전체 순위 <small>${rows.length}곳</small></h2>` : ''}<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요.
-<a href="method.html">계산 기준 보기</a></p>${table}${useWeb() && R ? webNote : replayNote()}${R?.pending?.length ? pendNote(R.pending) : ''}
-${rows.some(r => r.ad) ? adNote : ''}</div>`;
+  // 휴대폰에서는 전체 순위를 먼저, 오늘의 변화를 뒤에 보여 준다(CSS order).
+  const body = `<div class="wrap home">${statusLine()}<h1>${month} 웹하드 순위</h1>
+${R ? `<section class="chg-sec"><h2 class="sec">오늘의 변화</h2>${board(rows)}</section>` : ''}
+<section class="rank-sec">${R ? `<h2 class="sec">전체 순위 <small>${rows.length}곳</small></h2>` : ''}
+<p class="lede">웹하드 ${rows.length || V.length}곳을 공개 지표로 매일 비교해요. <a href="method.html">계산 기준 보기</a></p>
+${table}${useWeb() && R ? webNote : replayNote()}${R?.pending?.length ? pendNote(R.pending) : ''}
+${rows.some(r => r.ad) ? adNote : ''}</section></div>`;
   write('index.html', page({ cur: 'rank', title: `${month} 웹하드 순위 · 추천 비교 | 웹하드인덱스`, ld, body,
     desc: `${month} 웹하드 순위를 웹 트래픽과 앱 다운로드 지표로 매일 비교해요. `
       + '업체별 점수 등락과 최근 흐름, 가입 혜택·이벤트를 한 표에서 확인하세요.' }));

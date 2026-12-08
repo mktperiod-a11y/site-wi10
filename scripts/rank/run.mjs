@@ -99,9 +99,10 @@ const rows = out.rows.map(r => ({
   history: okRuns.slice(-14).map(h => h.ranks?.[r.id]).filter(Boolean),
   scores: okRuns.slice(-14).map(h => h.scores?.[r.id]).filter(x => x != null) }));
 // 다음 예정: 내일 같은 시각(UTC 00:17)
-const next = new Date(now);
-next.setUTCHours(0, 17, 0, 0);
-if (next <= new Date(now)) next.setUTCDate(next.getUTCDate() + 1);
+// 다음 예정: 이번 실행의 KST 날짜 다음 날 09:17 KST(=00:17 UTC). 같은 KST 날짜의 예비 실행은 건너뛰기 때문.
+const kstDay = new Date(Date.parse(now) + 9 * 3600e3).toISOString().slice(0, 10);
+const next = new Date(`${kstDay}T00:17:00Z`);
+next.setUTCDate(next.getUTCDate() + 1);
 const result = { updatedAt: changed ? now : lastResult.updatedAt, checkedAt: now, nextAt: next.toISOString(),
   sig: sig(out.rows), pending: out.pending, rows,
   replayedUntil: history.filter(h => h.replayed).at(-1)?.at.slice(0, 10) ?? null };
