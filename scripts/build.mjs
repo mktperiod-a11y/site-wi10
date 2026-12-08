@@ -376,22 +376,28 @@ ${v.affiliate ? '<p class="affnote">제휴 링크로 이동해요. 이용하시�
 
 // ── 혜택 모음 ─────────────────────────────────────────
 function benefits() {
-  const order = R ? R.rows.map(r => r.id) : V.map(v => v.id);
-  const rows = order.map(id => {
+  const order = R ? R.rows.map(r => [r.id, r.rank]) : V.map((v, i) => [v.id, i + 1]);
+  // 확인된 항목만 한 줄씩. 없으면 PC는 '–', 휴대폰은 줄을 숨긴다.
+  const cell = (list, k, label) => {
+    const xs = list.filter(b => b.kind === k).map(b => `<span class="b-i">${benText(b)}</span>`).join('');
+    return `<td class="b-c${xs ? '' : ' none'}"><span class="b-l">${label}</span><span class="b-t">${xs || '<span class="eq">–</span>'}</span></td>`;
+  };
+  const rows = order.map(([id, rank]) => {
     const v = byId(id), list = visible(id);
-    const cell = k => list.filter(b => b.kind === k).map(benText).join('<br>') || '<span class="eq">미확인</span>';
-    return `<tr data-k="${[...new Set(list.map(b => b.kind))].join(' ')}"><td><div class="vend">${brand(v, `v/${id}.html`)}</div></td>`
-      + `<td>${cell('join')}</td><td>${cell('event')}</td></tr>`;
+    return `<tr data-k="${[...new Set(list.map(b => b.kind))].join(' ')}" data-href="v/${id}.html">`
+      + `<td class="b-rk">${rank}</td><td class="b-v"><div class="vend">${brand(v, `v/${id}.html`)}</div></td>`
+      + cell(list, 'join', '혜택') + cell(list, 'event', '이벤트') + '</tr>';
   }).join('\n');
   const body = `<div class="wrap"><h1>웹하드 가입 혜택·이벤트 모음</h1>
-<p class="lede">업체가 공개한 가입 혜택과 이벤트예요. 단위(P·B 등)가 달라 금액으로 비교하지 않아요.
-혜택은 바뀔 수 있으니 이용 전에 업체 공식 화면에서 확인해 주세요.</p>
 <div class="filters" role="group" aria-label="혜택 종류" hidden><button type="button" aria-pressed="true" data-f="">전체</button>
 <button type="button" aria-pressed="false" data-f="join">가입 혜택 있음</button>
 <button type="button" aria-pressed="false" data-f="event">이벤트 있음</button></div>
 <p class="empty" hidden>조건에 맞는 업체가 없어요.</p>
-<table class="grid btab"><thead><tr><th scope="col">업체</th><th scope="col">가입 혜택</th><th scope="col">이벤트</th></tr></thead>
-<tbody>${rows}</tbody></table></div>`;
+<table class="btab"><thead><tr><th scope="col"><span class="sr">순위</span></th><th scope="col">업체</th>
+<th scope="col">가입 혜택</th><th scope="col">이벤트</th></tr></thead>
+<tbody>${rows}</tbody></table>
+<p class="note">업체 공식 화면에서 확인한 항목만 보여요(–는 확인된 내용 없음). 단위(P·BP 등)가 달라 금액으로 비교하지 않아요.
+혜택은 바뀔 수 있으니 이용 전에 공식 화면에서 다시 확인해 주세요.</p></div>`;
   write('benefits.html', page({ cur: 'ben', body, title: '웹하드 가입 혜택·이벤트 모음 (업체별 비교) | 웹하드인덱스',
     desc: '웹하드 업체별 가입 혜택과 진행 중인 이벤트를 한 표로 모았어요. 포인트·보너스 단위와 공식 화면 확인 상태를 원문 그대로 보여 드리고, 업체 상세로 바로 이어져요.' }));
 }

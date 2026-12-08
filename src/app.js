@@ -85,5 +85,12 @@
       });
       empty.hidden = n > 0;
     });
+    // 혜택 줄의 링크 밖을 누르면 업체 상세로
+    var bt = document.querySelector('.btab tbody');
+    if (bt) bt.addEventListener('click', function (e) {
+      if (e.target.closest('a,button')) return;
+      var tr = e.target.closest('tr[data-href]');
+      if (tr) location.href = tr.getAttribute('data-href');
+    });
   }
 })();
