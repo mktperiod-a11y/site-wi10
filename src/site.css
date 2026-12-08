@@ -463,3 +463,6 @@ border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .bsort select{min-height:32px;padding:0 18px 0 6px;font-size:13px;font-weight:500;color:var(--muted);background:transparent;border:0;border-radius:8px}
 .bsort select:hover{color:var(--ink)}
 .bsort::after{right:4px;width:5px;height:5px;margin-top:-4px;border-width:0 1.2px 1.2px 0}
+.btools{align-items:flex-end}
+.bsort select{min-height:32px;height:32px;padding:13px 18px 0 6px;line-height:18px}.bsort::after{top:auto;bottom:6px;margin-top:0}
+.bsort::after{bottom:9px}
