@@ -5,13 +5,13 @@
   "ondisk": [
    {
     "kind": "join",
-    "text": "가입 1,000B",
-    "status": "verified",
-    "verifiedAt": "2026-12-01",
+    "text": "가입 10,000BP",
+    "status": "operator",
+    "verifiedAt": "2026-12-08",
     "expiresAt": null,
-    "conditions": null,
-    "sourceUrl": "https://new.ondisk.co.kr/event",
-    "display": "가입 1,000 보너스포인트"
+    "conditions": "쿠폰 이용자 전용",
+    "sourceUrl": null,
+    "display": "쿠폰 가입 10,000 보너스포인트"
    },
    {
     "kind": "event",
@@ -26,12 +26,13 @@
   "kdisk": [
    {
     "kind": "join",
-    "text": "가입 1,000P",
-    "status": "needs-check",
-    "verifiedAt": null,
+    "text": "가입 10,000BP",
+    "status": "operator",
+    "verifiedAt": "2026-12-08",
     "expiresAt": null,
-    "conditions": null,
-    "sourceUrl": null
+    "conditions": "쿠폰 이용자 전용",
+    "sourceUrl": null,
+    "display": "쿠폰 가입 10,000 보너스포인트"
    },
    {
     "kind": "event",
