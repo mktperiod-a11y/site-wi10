@@ -97,6 +97,13 @@ for (const v of VS) {
       return { want, shown: rs.filter(x => x.getBoundingClientRect().height > 0).length }; }, f);
     if (r.want !== r.shown) fails.push(`혜택 필터(${f}) 보이는 줄 ${r.shown} ≠ 조건 ${r.want}`);
   }
+  await p.click('.filters button[data-f=""]');
+  const order = async v => { await p.selectOption('#bsort', v);
+    return p.$$eval('.btab tbody tr', rs => rs.map(r => [+r.dataset.rank, +r.dataset.pt])); };
+  const byPt = await order('pt'), byRank = await order('rank');
+  if (byPt.some((x, i) => i && (byPt[i - 1][1] < x[1] || (byPt[i - 1][1] === x[1] && byPt[i - 1][0] > x[0]))))
+    fails.push('혜택순 정렬 순서 이상');
+  if (byRank.some((x, i) => i && byRank[i - 1][0] > x[0])) fails.push('순위순 정렬 순서 이상');
   await p.close(); }
 // 3) JS 끔: 순위·변동·갱신 시각이 HTML에 있음
 const ctx = await b.newContext({ javaScriptEnabled: false }); const p = await ctx.newPage();

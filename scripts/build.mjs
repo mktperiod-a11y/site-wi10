@@ -384,19 +384,25 @@ function benefits() {
   };
   const rows = order.map(([id, rank]) => {
     const v = byId(id), list = visible(id);
-    return `<tr data-k="${[...new Set(list.map(b => b.kind))].join(' ')}" data-href="v/${id}.html">`
+    // 혜택순 정렬용: 가입 혜택의 포인트 숫자(P·BP·B). 포인트가 아니면 0 → 뒤로.
+    const pt = Math.max(0, ...list.filter(b => b.kind === 'join')
+      .map(b => (/([\d,]+)\s*(?:BP|B|P)\b/.exec(b.text) || [0, '0'])[1].replace(/,/g, '') * 1));
+    return `<tr data-k="${[...new Set(list.map(b => b.kind))].join(' ')}" data-rank="${rank}" data-pt="${pt}" data-href="v/${id}.html">`
       + `<td class="b-rk">${rank}</td><td class="b-v"><div class="vend">${brand(v, `v/${id}.html`)}</div></td>`
       + cell(list, 'join', '혜택') + cell(list, 'event', '이벤트') + '</tr>';
   }).join('\n');
   const body = `<div class="wrap"><h1>웹하드 가입 혜택·이벤트 모음</h1>
-<div class="filters" role="group" aria-label="혜택 종류" hidden><button type="button" aria-pressed="true" data-f="">전체</button>
-<button type="button" aria-pressed="false" data-f="join">가입 혜택 있음</button>
-<button type="button" aria-pressed="false" data-f="event">이벤트 있음</button></div>
+<div class="btools"><div class="filters" role="group" aria-label="혜택 종류" hidden>
+<button type="button" aria-pressed="true" data-f="">전체</button>
+<button type="button" aria-pressed="false" data-f="join">가입 혜택</button>
+<button type="button" aria-pressed="false" data-f="event">이벤트</button></div>
+<label class="bsort" hidden><span class="sr">정렬</span><select id="bsort">
+<option value="rank">순위순</option><option value="pt">혜택순</option></select></label></div>
 <p class="empty" hidden>조건에 맞는 업체가 없어요.</p>
 <table class="btab"><thead><tr><th scope="col"><span class="sr">순위</span></th><th scope="col">업체</th>
 <th scope="col">가입 혜택</th><th scope="col">이벤트</th></tr></thead>
 <tbody>${rows}</tbody></table>
-<p class="note">업체 공식 화면에서 확인한 항목만 보여요(–는 확인된 내용 없음). 단위(P·BP 등)가 달라 금액으로 비교하지 않아요.
+<p class="note">업체 공식 화면에서 확인한 항목만 보여요(–는 확인된 내용 없음). 혜택순은 가입 포인트 숫자가 큰 순서예요(P·BP 단위가 달라 실제 가치와는 다를 수 있어요).
 혜택은 바뀔 수 있으니 이용 전에 공식 화면에서 다시 확인해 주세요.</p></div>`;
   write('benefits.html', page({ cur: 'ben', body, title: '웹하드 가입 혜택·이벤트 모음 (업체별 비교) | 웹하드인덱스',
     desc: '웹하드 업체별 가입 혜택과 진행 중인 이벤트를 한 표로 모았어요. 포인트·보너스 단위와 공식 화면 확인 상태를 원문 그대로 보여 드리고, 업체 상세로 바로 이어져요.' }));

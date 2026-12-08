@@ -85,6 +85,19 @@
       });
       empty.hidden = n > 0;
     });
+    // 혜택 정렬: 순위순 / 혜택순(가입 포인트 큰 순, 같으면 순위순)
+    var sel = document.getElementById('bsort');
+    if (sel) {
+      sel.parentNode.hidden = false;
+      sel.addEventListener('change', function () {
+        var body = document.querySelector('.btab tbody');
+        var rs = Array.prototype.slice.call(body.rows);
+        rs.sort(function (a, b) {
+          return (sel.value === 'pt' ? b.dataset.pt - a.dataset.pt : 0) || a.dataset.rank - b.dataset.rank;
+        });
+        rs.forEach(function (r) { body.appendChild(r); });
+      });
+    }
     // 혜택 줄의 링크 밖을 누르면 업체 상세로
     var bt = document.querySelector('.btab tbody');
     if (bt) bt.addEventListener('click', function (e) {
