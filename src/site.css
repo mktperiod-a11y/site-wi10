@@ -420,3 +420,5 @@ main{padding-bottom:40px}
 /* 한글은 단어 단위로 줄바꿈 */
 body{word-break:keep-all;overflow-wrap:break-word}
 .btab td,.btab th{overflow-wrap:anywhere}
+/* PC: 점수와 바로가기 사이를 조금 더 띄움(바깥 여백은 그대로) */
+@media (min-width:761px){#rank td.sc{margin-right:10px}}
