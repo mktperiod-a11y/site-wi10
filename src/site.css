@@ -449,3 +449,4 @@ background:linear-gradient(#e5e8ec,#e5e8ec) no-repeat center top/calc(100% - 24p
 .btab .b-c.none{display:none}
 .btab .b-l{display:block;flex:none;width:40px;font-size:12px;color:var(--muted)}
 .btab .b-i{font-size:14px}}
+.btab tr[hidden],[hidden]{display:none!important}

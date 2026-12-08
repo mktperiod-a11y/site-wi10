@@ -87,6 +87,17 @@ for (const v of VS) {
   if (!hit || new URL(hit).host !== new URL(v.affiliate || v.url).host) fails.push(`이동 도착 주소 이상: ${v.id}`);
   await p.close();
 }
+// 2-1) 혜택 필터: 칩을 누르면 실제로 보이는 줄 수가 조건과 맞아야 함
+{ const p = await b.newPage({ viewport: { width: 360, height: 800 } });
+  await p.goto(`http://localhost:${port}/benefits.html`);
+  for (const f of ['join', 'event']) {
+    await p.click(`.filters button[data-f="${f}"]`);
+    const r = await p.evaluate(k => { const rs = [...document.querySelectorAll('.btab tbody tr')];
+      const want = rs.filter(x => x.dataset.k.split(' ').includes(k)).length;
+      return { want, shown: rs.filter(x => x.getBoundingClientRect().height > 0).length }; }, f);
+    if (r.want !== r.shown) fails.push(`혜택 필터(${f}) 보이는 줄 ${r.shown} ≠ 조건 ${r.want}`);
+  }
+  await p.close(); }
 // 3) JS 끔: 순위·변동·갱신 시각이 HTML에 있음
 const ctx = await b.newContext({ javaScriptEnabled: false }); const p = await ctx.newPage();
 await p.goto(`http://localhost:${port}/index.html`);
