@@ -451,18 +451,23 @@ background:linear-gradient(#e5e8ec,#e5e8ec) no-repeat center top/calc(100% - 24p
 .btools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:var(--gap) 0 12px}
 .btools .filters{margin:0}
 .bsort{position:relative;margin-left:auto}
-.bsort select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 34px 0 14px;font:inherit;font-size:14px;font-weight:600;
-color:var(--ink);background:var(--surface);border:1px solid #d5dae0;border-radius:12px;cursor:pointer}
-.bsort select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.bsort::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-6px;pointer-events:none;
-border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-/* 정렬은 칩의 보조: 테두리 없는 작은 글자형 */
-.bsort select{min-height:32px;padding:0 18px 0 6px;font-size:13px;font-weight:500;color:var(--muted);background:transparent;border:0;border-radius:8px}
-.bsort select:hover{color:var(--ink)}
-.bsort::after{right:4px;width:5px;height:5px;margin-top:-4px;border-width:0 1.2px 1.2px 0}
+/* 정렬은 칩의 보조: 테두리 없는 작은 글자형 버튼 + 직접 그린 메뉴 */
+.bsort>button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px;font:inherit;font-size:13px;font-weight:500;
+color:var(--muted);background:transparent;border:0;border-radius:8px;cursor:pointer}
+.bsort>button:hover,.bsort>button[aria-expanded="true"]{color:var(--ink);background:#e2e6eb}
+.bsort>button::after{content:"";width:5px;height:5px;margin-top:-3px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg)}
+.bsort>button[aria-expanded="true"]::after{margin-top:3px;transform:rotate(-135deg)}
+.bsort button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.bsort .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:150px;padding:6px;background:#fff;
+border:1px solid #e5e8ec;border-radius:14px;box-shadow:0 10px 28px rgba(25,31,40,.14)}
+.bsort .menu button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;padding:0 12px;
+font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:none;border:0;border-radius:9px;text-align:left;cursor:pointer}
+.bsort .menu button:hover{background:#f2f4f6}
+.bsort .menu button:focus-visible{background:#f2f4f6;outline-offset:-2px}
+.bsort .menu button[aria-checked="true"]{font-weight:700;color:var(--green-ink)}
+.bsort .menu button[aria-checked="true"]::after{content:"";width:10px;height:5px;margin-top:-4px;border:solid currentColor;
+border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .btools{align-items:flex-end}
-.bsort select{min-height:32px;height:32px;padding:13px 18px 0 6px;line-height:18px}.bsort::after{top:auto;bottom:6px;margin-top:0}
-.bsort::after{bottom:9px}
 /* PC 콘텐츠 폭 760 → 880 */
 @media (min-width:761px){.wrap{max-width:880px}}
 /* 오늘의 변화: 많이 오른 곳만. PC는 왼쪽 상승·하락 수, 오른쪽 목록 */

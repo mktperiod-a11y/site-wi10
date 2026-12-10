@@ -413,8 +413,8 @@ function benefits() {
 <button type="button" aria-pressed="true" data-f="">전체</button>
 <button type="button" aria-pressed="false" data-f="join">가입 혜택</button>
 <button type="button" aria-pressed="false" data-f="event">이벤트</button></div>
-<label class="bsort" hidden><span class="sr">정렬</span><select id="bsort">
-<option value="rank">순위순</option><option value="pt">혜택순</option></select></label></div>
+<div class="bsort" hidden><button type="button" id="bsort" aria-haspopup="menu" aria-expanded="false" aria-controls="bsortm"><span class="sr">정렬: </span><span class="bv">순위순</span></button>
+<div class="menu" id="bsortm" role="menu" aria-label="정렬" hidden><button type="button" role="menuitemradio" aria-checked="true" data-v="rank">순위순</button><button type="button" role="menuitemradio" aria-checked="false" data-v="pt">혜택순</button></div></div></div>
 <p class="empty" hidden>조건에 맞는 업체가 없어요.</p>
 <table class="btab"><thead><tr><th scope="col"><span class="sr">순위</span></th><th scope="col">업체</th>
 <th scope="col">가입 혜택</th><th scope="col">이벤트</th></tr></thead>
