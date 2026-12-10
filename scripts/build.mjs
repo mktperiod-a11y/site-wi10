@@ -218,8 +218,9 @@ function page({ title, desc, body, pre = '', noindex = false, ld = null, script 
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}</head>
 <body><a class="skip" href="#main">본문 바로가기</a>
 <header class="bar"><div class="wrap"><nav class="nav" aria-label="주요 메뉴"><a href="${pre}./"${ac('rank')}>순위</a>
-<a href="${pre}benefits.html"${ac('ben')}>혜택</a><a href="${pre}method.html"${ac('method')}>계산 기준</a></nav>
-<a class="brand" href="${pre}./"><img class="mark" src="${pre}favicon.svg" alt="" width="18" height="18">웹하드인덱스</a></div></header>
+<a href="${pre}benefits.html"${ac('ben')}>혜택</a><a href="${pre}method.html"${ac('method')}>계산 기준</a>
+<a class="util" href="${pre}terms.html"${ac('terms')}>이용 안내</a></nav>
+<a class="brand" href="${pre}./"><img class="mark" src="${pre}favicon.svg" alt="" width="18" height="18"><span class="bt">웹하드인덱스</span></a></div></header>
 <main id="main">${body}</main>
 ${footer(pre, cur)}
 </body></html>`;
