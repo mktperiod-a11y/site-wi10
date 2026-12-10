@@ -518,3 +518,9 @@ background:var(--green-soft);color:var(--green-ink);font-size:13px;font-weight:7
 .b2 .top3 .u{font-size:15px;font-weight:700}
 @media (max-width:760px){.board.b2{grid-template-columns:1fr;gap:16px}
 .b2 .tiles{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+/* 혜택 가독성: 숫자 굵게, 한 칸에 여러 항목이면 앞에 점(글자 시작선은 유지) */
+.btab .b-i{color:var(--ink)}
+.btab .b-i b{font-weight:700}
+.btab .b-t.multi .b-i{position:relative}
+.btab .b-t.multi .b-i::before{content:"";position:absolute;left:-10px;top:.72em;width:4px;height:4px;border-radius:50%;background:#9aa3ad}
+.btab .b-t.multi .b-i+.b-i{margin-top:4px}
