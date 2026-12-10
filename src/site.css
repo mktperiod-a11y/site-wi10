@@ -466,3 +466,10 @@ border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .btools{align-items:flex-end}
 .bsort select{min-height:32px;height:32px;padding:13px 18px 0 6px;line-height:18px}.bsort::after{top:auto;bottom:6px;margin-top:0}
 .bsort::after{bottom:9px}
+/* PC 콘텐츠 폭 760 → 880 */
+@media (min-width:761px){.wrap{max-width:880px}}
+/* 오늘의 변화: 많이 오른 곳만. PC는 왼쪽 상승·하락 수, 오른쪽 목록 */
+.board{grid-template-columns:1fr}
+@media (min-width:761px){.board{grid-template-columns:160px minmax(0,1fr);gap:0 32px;align-items:start}
+.board .m0{grid-column:auto}}
+@media (max-width:420px){.mov li:nth-child(n+2){display:flex}}

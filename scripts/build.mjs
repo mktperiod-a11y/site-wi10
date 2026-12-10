@@ -259,7 +259,6 @@ function board(rows) {
 <span class="u"><b>${up}</b>상승</span>
 <span class="d"><b>${dn}</b>하락</span></div></div>
 <div><h2>웹 순위 많이 오른 곳</h2><ol class="mov">${byW.filter(r => webPct(r) > 0).slice(0, 3).map(li).join('')}</ol></div>
-<div><h2>웹 순위 많이 내린 곳</h2><ol class="mov">${byW.filter(r => webPct(r) < 0).reverse().slice(0, 3).map(li).join('')}</ol></div>
 </section>`;
 }
 const webNote = '<p class="note">점수 기록이 1주일치 쌓이기 전까지 흐름 칸은 실측 웹 순위(Tranco)로 보여 드려요.</p>';
