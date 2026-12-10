@@ -1,11 +1,11 @@
 {
- "at": "2026-12-09T18:58:58.769Z",
+ "at": "2026-12-10T08:00:12.490Z",
  "vendors": {
   "ondisk": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 9240,
+    "date": "2026-12-09",
+    "value": 9232,
     "source": "tranco"
    },
    "dl": {
@@ -18,8 +18,8 @@
   "kdisk": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 23539,
+    "date": "2026-12-09",
+    "value": 22688,
     "source": "tranco"
    },
    "dl": {
@@ -32,8 +32,8 @@
   "filebogo": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 201442,
+    "date": "2026-12-09",
+    "value": 200996,
     "source": "tranco"
    },
    "dl": {
@@ -46,8 +46,8 @@
   "yesfile": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 184868,
+    "date": "2026-12-09",
+    "value": 185005,
     "source": "tranco"
    },
    "dl": {
@@ -60,8 +60,8 @@
   "wedisk": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 84773,
+    "date": "2026-12-09",
+    "value": 84790,
     "source": "tranco"
    },
    "dl": {
@@ -72,8 +72,8 @@
   "filenori": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 88929,
+    "date": "2026-12-09",
+    "value": 89053,
     "source": "tranco"
    },
    "dl": {
@@ -86,8 +86,8 @@
   "filekuki": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 187821,
+    "date": "2026-12-09",
+    "value": 188349,
     "source": "tranco"
    },
    "dl": {
@@ -100,8 +100,8 @@
   "filesun": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 22305,
+    "date": "2026-12-09",
+    "value": 22323,
     "source": "tranco"
    },
    "dl": {
@@ -114,8 +114,8 @@
   "filejo": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 23766,
+    "date": "2026-12-09",
+    "value": 24381,
     "source": "tranco"
    },
    "dl": {
@@ -128,8 +128,8 @@
   "filemong": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 90890,
+    "date": "2026-12-09",
+    "value": 90957,
     "source": "tranco"
    },
    "dl": {
@@ -142,8 +142,8 @@
   "filemaru": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 199508,
+    "date": "2026-12-09",
+    "value": 199231,
     "source": "tranco"
    },
    "dl": {
@@ -156,8 +156,8 @@
   "ssadafile": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 2266176,
+    "date": "2026-12-09",
+    "value": 2788676,
     "source": "tranco"
    },
    "dl": {
@@ -170,8 +170,8 @@
   "filecity": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 506893,
+    "date": "2026-12-09",
+    "value": 506058,
     "source": "tranco"
    },
    "dl": {
@@ -184,8 +184,8 @@
   "todisk": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 87491,
+    "date": "2026-12-09",
+    "value": 87568,
     "source": "tranco"
    },
    "dl": {
@@ -198,8 +198,8 @@
   "filestar": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 775143,
+    "date": "2026-12-09",
+    "value": 775306,
     "source": "tranco"
    },
    "dl": {
@@ -212,8 +212,8 @@
   "geniefile": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 212685,
+    "date": "2026-12-09",
+    "value": 212578,
     "source": "tranco"
    },
    "dl": {
@@ -226,8 +226,8 @@
   "bigfile": {
    "web": {
     "status": "ok",
-    "date": "2026-12-08",
-    "value": 84467,
+    "date": "2026-12-09",
+    "value": 84524,
     "source": "tranco"
    },
    "dl": {

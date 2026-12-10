@@ -1822,5 +1822,120 @@
    "geniefile": 2.578,
    "filestar": 2.552
   }
+ },
+ {
+  "at": "2026-12-10T08:01:01.617Z",
+  "status": "ok",
+  "changed": true,
+  "collected": {
+   "ondisk": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "kdisk": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filebogo": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "yesfile": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "wedisk": {
+    "web": "2026-12-09",
+    "dl": "absent"
+   },
+   "filenori": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filekuki": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filesun": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filejo": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filemong": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filemaru": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "ssadafile": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filecity": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "todisk": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "filestar": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "geniefile": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   },
+   "bigfile": {
+    "web": "2026-12-09",
+    "dl": "ok"
+   }
+  },
+  "notes": [],
+  "pending": [],
+  "ranks": {
+   "ondisk": 1,
+   "filesun": 2,
+   "yesfile": 3,
+   "kdisk": 4,
+   "filejo": 5,
+   "filemong": 6,
+   "filemaru": 7,
+   "filebogo": 8,
+   "bigfile": 9,
+   "todisk": 10,
+   "filenori": 11,
+   "filekuki": 12,
+   "ssadafile": 13,
+   "wedisk": 14,
+   "filecity": 15,
+   "filestar": 16,
+   "geniefile": 17
+  },
+  "scores": {
+   "ondisk": 8.477,
+   "filesun": 8.075,
+   "yesfile": 7.122,
+   "kdisk": 6.693,
+   "filejo": 6.434,
+   "filemong": 5.88,
+   "filemaru": 5.525,
+   "filebogo": 5.518,
+   "bigfile": 5.259,
+   "todisk": 5.228,
+   "filenori": 5.203,
+   "filekuki": 4.883,
+   "ssadafile": 3.09,
+   "wedisk": 3.007,
+   "filecity": 2.827,
+   "filestar": 2.598,
+   "geniefile": 2.594
+  }
  }
 ]
