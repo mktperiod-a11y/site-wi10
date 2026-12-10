@@ -18,7 +18,9 @@ for (const f of scan) {
 for (const f of all.filter(f => f.endsWith('.html'))) {
   const s = fs.readFileSync(f, 'utf8');
   for (const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)) {
-    const u = m[1]; if (/^https?:/.test(u)) { if (!f.includes('/go/')) fails.push(`외부 링크: ${f}`); continue; }
+    const u = m[1];
+    const own = process.env.BASE_URL && u.startsWith(process.env.BASE_URL.replace(/\/?$/, '/')); // 대표 주소(canonical)
+    if (/^https?:/.test(u)) { if (!f.includes('/go/') && !own) fails.push(`외부 링크: ${f}`); continue; }
     let t = path.join(path.dirname(f), u); if (u.endsWith('/') || u === './') t = path.join(t, 'index.html');
     if (!fs.existsSync(t)) fails.push(`깨진 링크: ${f} → ${u}`);
   }

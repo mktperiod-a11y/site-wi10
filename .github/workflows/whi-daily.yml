@@ -88,6 +88,8 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: node scripts/build.mjs
       - name: 배포 전 검사
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           npm i --no-save playwright@1.49.1
           npx playwright install --with-deps chromium

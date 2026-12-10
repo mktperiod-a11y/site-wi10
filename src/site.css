@@ -5,9 +5,6 @@
 :root{--bg:#f2f4f6;--surface:#fff;--ink:#16212b;--muted:#56626e;--line:#d8dee4;--head:#e7ebef;
 --key:#f5c400;--key-ink:#1a1500;--link:#7a5800;--top:#fff8da;--focus:#1a1500;--up:#c0262d;--down:#1d5bb8;--ad:#7a4a00;--ad-bg:#fff4dc;
 --r:2px;--gap:12px;--font:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--surface:#151d25;--ink:#e6ebf0;--muted:#9aa7b3;--line:#2a3540;
---head:#1c2630;--key:#ffd23f;--key-ink:#1a1500;--link:#ffd23f;--top:#2e2a12;--focus:#ffd23f;--up:#ff7b7b;--down:#7fb0ff;
---ad:#ffd27a;--ad-bg:#3a2c0c}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font);font-variant-numeric:tabular-nums}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -491,3 +488,7 @@ border-top:1px solid #e5e8ec;font-size:12px;color:#8b95a1}
 .terms h2:not(:first-child){margin-top:20px}
 .terms p{margin:0;line-height:1.7}
 .terms .tdate{margin-top:24px;color:var(--muted)}
+/* 검수: 밝은 화면 고정, 대비 4.5:1 이상 */
+:root{color-scheme:light;--muted:#5f6774;--key:#087f54}
+.foot .fbottom{color:var(--muted)}
+.wchg em{opacity:1;font-weight:400}

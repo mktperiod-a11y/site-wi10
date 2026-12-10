@@ -200,7 +200,7 @@ function page({ title, desc, body, pre = '', noindex = false, ld = null, script 
   const csp = "default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; "
     + "object-src 'none'; form-action 'none'; base-uri 'self'";
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
@@ -234,7 +234,16 @@ function footer(pre, cur) {
 <div class="fbottom"><span>© ${new Date().getUTCFullYear()} 웹하드인덱스</span>
 <span>순위·점수는 참고용 정보이며 앱 평점이 아니에요. 콘텐츠의 무단 복제·수집을 금지합니다.</span></div></div></footer>`;
 }
-const write = (f, html) => fs.writeFileSync(path.join(OUT, f), html);
+// 검색용: 색인 대상 페이지에 대표 주소(canonical·og:url)를 붙이고 사이트맵 목록에 모은다(BASE_URL이 있을 때만).
+const INDEXED = [];
+const write = (f, html) => {
+  if (HAS_BASE && !html.includes('name="robots" content="noindex"') && f !== '404.html') {
+    const url = BASE + (f === 'index.html' ? '' : f);
+    INDEXED.push(url);
+    html = html.replace('</head>', `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"></head>`);
+  }
+  fs.writeFileSync(path.join(OUT, f), html);
+};
 const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 업체의 순위는 참고용으로 봐 주세요.</p>';
 
 function statusLine() {
@@ -477,5 +486,12 @@ benefits();
 method();
 terms();
 notFound();
+if (HAS_BASE) {
+  const day = (R?.checkedAt || new Date().toISOString()).slice(0, 10);
+  fs.writeFileSync(`${OUT}/sitemap.xml`, '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + INDEXED.map(u => `<url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+}
 fs.copyFileSync('assets/fonts/Pretendard-LICENSE.txt', `${OUT}/f/LICENSE.txt`);
 console.log('built', R ? `rows=${R.rows.length}` : 'no results', 'pages', V.length * 2 + 5);
