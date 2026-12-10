@@ -344,7 +344,7 @@ ${sd(r) ? ` <span class="c-${cls(sd(r))}">${signed(sd(r), 1)}</span>` : ''}</dd>
 <div><dt>순위 변동</dt><dd>${move(r.move)}</dd></div>
 <div><dt>웹 순위</dt><dd>${webTxt(r)} ${webStep(r)}</dd></div></dl>`;
   const hero = `<section class="hero"><p class="crumb"><a href="../">순위</a> › ${esc(v.name)}</p>
-<div class="htop"><div class="hid">${mark}<h1>${esc(v.name)}</h1>${r ? `<span class="drk">${r.rank}위</span>` : ''}</div>
+<div class="htop"><div class="hid">${mark}<h1${hasLogo(v) ? ' class="sr"' : ''}>${esc(v.name)}</h1>${r ? `<span class="drk">${r.rank}위</span>` : ''}</div>
 <a class="btn hgo" href="${goHref(v, '../')}" rel="${goRel(v)}">공식 사이트로 가기</a></div>
 ${v.affiliate ? '<p class="affnote">이 버튼은 제휴 링크예요. 이용하시면 웹하드인덱스가 수수료를 받을 수 있어요.</p>' : ''}
 ${stats}
