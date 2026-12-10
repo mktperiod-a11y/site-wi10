@@ -221,8 +221,13 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <a href="${pre}benefits.html"${ac('ben')}>혜택</a><a href="${pre}method.html"${ac('method')}>계산 기준</a></nav>
 <a class="brand" href="${pre}./"><img class="mark" src="${pre}favicon.svg" alt="" width="18" height="18">웹하드인덱스</a></div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="wrap">점수는 여러 공개 지표를 종합해 10점 만점으로 나타낸 참고용 점수이며 앱 평점이 아닙니다.
-혜택은 업체 공식 화면에서 다시 확인해 주세요.${foot}<p class="flinks"><a href="${pre}terms.html"${ac('terms')}>이용 안내</a></p></div></footer>
+<footer class="foot"><div class="wrap">
+<div class="ftop"><a class="fbrand" href="${pre}./"><img src="${pre}favicon.svg" alt="" width="16" height="16">웹하드인덱스</a>
+<nav class="flinks" aria-label="하단 메뉴"><a href="${pre}./">순위</a><a href="${pre}benefits.html">혜택</a>
+<a href="${pre}method.html">계산 기준</a><a href="${pre}terms.html"${ac('terms')}>이용 안내</a></nav></div>
+<div class="fnote"><p>점수는 여러 공개 지표를 종합해 10점 만점으로 나타낸 참고용 점수이며 앱 평점이 아닙니다.
+혜택은 업체 공식 화면에서 다시 확인해 주세요.</p>${foot}</div>
+<p class="fcopy">© ${new Date().getUTCFullYear()} 웹하드인덱스. 콘텐츠의 무단 복제·수집을 금지합니다.</p></div></footer>
 </body></html>`;
 }
 const write = (f, html) => fs.writeFileSync(path.join(OUT, f), html);

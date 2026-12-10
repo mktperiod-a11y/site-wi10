@@ -473,11 +473,20 @@ border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 @media (min-width:761px){.board{grid-template-columns:160px minmax(0,1fr);gap:0 32px;align-items:start}
 .board .m0{grid-column:auto}}
 @media (max-width:420px){.mov li:nth-child(n+2){display:flex}}
-/* 하단 이용 안내 링크(약한 위계)와 이용 안내 페이지 */
-.foot .flinks{margin:10px 0 0}
-.foot .flinks a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:44px}
-.foot .flinks a[aria-current=page]{color:var(--ink)}
+/* 푸터: 구분선 아래 브랜드·메뉴 / 안내 / 저작권 */
+.foot{margin-top:48px;padding:8px 0 40px;font-size:12px;color:var(--muted)}
+.foot>.wrap{border-top:1px solid #dfe3e8;padding-top:12px}
+.foot .ftop{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.foot .fbrand{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.foot .flinks{display:flex;flex-wrap:wrap;margin:0 -10px}
+.foot .flinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--muted);text-decoration:none}
+.foot .flinks a:hover{color:var(--ink);text-decoration:underline}
+.foot .flinks a[aria-current=page]{color:var(--ink);font-weight:600}
+.foot .fnote p{margin:4px 0 0;line-height:1.6}
+.foot .fnote a{color:var(--muted);text-decoration:underline}
+.foot .fcopy{margin:14px 0 0;color:#8b95a1}
 .terms h2{font-size:15px;margin:0 0 6px}
 .terms h2:not(:first-child){margin-top:20px}
 .terms p{margin:0;line-height:1.7}
 .terms .tdate{margin-top:24px;color:var(--muted)}
+.foot>.wrap{border-top:0;padding-top:0}.foot .ftop{border-top:1px solid #dfe3e8;padding-top:12px}
