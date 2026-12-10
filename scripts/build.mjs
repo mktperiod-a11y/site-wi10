@@ -234,7 +234,7 @@ function footer(pre, cur) {
 <div class="fcol"><h2>둘러보기</h2><ul>${a('./', '웹하드 순위')}${a('benefits.html', '혜택 모음')}</ul></div>
 <div class="fcol"><h2>도움말</h2><ul>${a('method.html', '순위 기준')}${a('method.html#faq', '자주 묻는 질문')}`
     + `${a('terms.html', '이용 안내', 'terms')}</ul></div></div>
-<div class="fbottom"><span>© ${new Date().getUTCFullYear()} 웹하드인덱스</span>
+<div class="fbottom"><span>© 웹하드인덱스</span>
 <span>순위·점수는 참고용 정보이며 앱 평점이 아니에요. 콘텐츠의 무단 복제·수집을 금지합니다.</span></div></div></footer>`;
 }
 // 검색용: 색인 대상 페이지에 대표 주소(canonical·og:url)를 붙이고 사이트맵 목록에 모은다(BASE_URL이 있을 때만).
@@ -472,7 +472,7 @@ function terms() {
   ];
   const body = `<div class="wrap narrow"><h1>이용 안내</h1>
 <section class="card terms">${items.map(([h, t]) => `<h2>${h}</h2><p class="small">${t}</p>`).join('\n')}
-<p class="small tdate">시행일 2026년 12월 10일</p></section></div>`;
+<p class="small tdate">시행일 2025년 12월 10일</p></section></div>`;
   write('terms.html', page({ cur: 'terms', body, title: '이용 안내 - 정보 활용 범위와 유의 사항 | 웹하드인덱스',
     desc: '웹하드인덱스의 순위·점수·혜택 정보는 참고용이에요. 서비스 선택과 업체 이용 조건, 외부 사이트 이동, '
       + '콘텐츠 무단 복제·수집 금지 등 이용 시 알아 둘 내용을 안내합니다.' }));
