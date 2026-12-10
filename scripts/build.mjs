@@ -267,19 +267,15 @@ function board(rows) {
       + '<p class="first">첫 집계예요. 다음 갱신부터 어제와 비교한 변화를 보여 드려요.</p></div></section>';
   }
   const up = rows.filter(r => sd(r) > 0).length, dn = rows.filter(r => sd(r) < 0).length;
-  if (!up && !dn) {
-    return '<section class="board" aria-label="오늘의 등락"><div class="m0"><h2>어제와 비교한 점수</h2>'
-      + '<p class="first">직전 갱신과 비교해 점수가 바뀐 업체가 없어요.</p></div></section>';
-  }
-  const byW = rows.filter(r => Math.abs(webPct(r)) >= 0.05).sort((a, b) => webPct(b) - webPct(a));
-  const li = r => `<li><a href="v/${r.id}.html">${esc(byId(r.id).name)}</a><span class="${webPct(r) > 0 ? 'u' : 'd'}">`
-    + `${webPct(r) > 0 ? '▲' : '▼'}${Math.abs(webPct(r)).toFixed(1)}% `
-    + `<small>(${Math.abs(r.webPrev - r.web).toLocaleString()}계단)</small></span></li>`;
-  return `<section class="board" aria-label="오늘의 등락"><div class="m0"><h2>어제와 비교한 점수</h2><div class="mkt">
-<span class="u"><b>${up}</b>상승</span>
-<span class="d"><b>${dn}</b>하락</span></div></div>
-<div><h2>웹 순위 많이 오른 곳</h2>${byW.some(r => webPct(r) > 0)
-  ? `<ol class="mov">${byW.filter(r => webPct(r) > 0).slice(0, 3).map(li).join('')}</ol>`
+  // 왼쪽: 점수 기준 오른 곳·내린 곳 수(각각 칸), 오른쪽: 웹 순위 기준 많이 오른 곳 3곳
+  const ups = rows.filter(r => webPct(r) >= 0.05).sort((a, b) => webPct(b) - webPct(a)).slice(0, 3);
+  const li = (r, i) => `<li><span class="no">${i + 1}</span><a href="v/${r.id}.html">${esc(byId(r.id).name)}</a>`
+    + `<span class="u">▲${webPct(r).toFixed(1)}%</span></li>`;
+  const tile = (k, label, n) => `<div class="tile ${k}"><span class="tl">${label}</span><b>${n}<small>곳</small></b></div>`;
+  return `<section class="board b2" aria-label="오늘의 변화"><div class="tiles">
+${tile('u', '점수 오른 곳', up)}${tile('d', '점수 내린 곳', dn)}</div>
+<div class="tops"><h2>웹 순위 많이 오른 곳</h2>${ups.length
+  ? `<ol class="mov top3">${ups.map(li).join('')}</ol>`
   : '<p class="first">오늘은 웹 순위가 오른 곳이 없어요.</p>'}</div>
 </section>`;
 }
