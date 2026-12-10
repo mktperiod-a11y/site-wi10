@@ -225,12 +225,10 @@ ${footer(pre, cur)}
 // 푸터: 왼쪽 소개, 오른쪽 제목 붙은 링크 묶음, 아래 저작권 줄(상단 메뉴와 다른 구성)
 function footer(pre, cur) {
   const a = (href, label, k) => `<li><a href="${pre}${href}"${cur === k ? ' aria-current="page"' : ''}>${label}</a></li>`;
-  const top = (R?.rows || []).slice(0, 4).map(r => a(`v/${r.id}.html`, `${esc(byId(r.id).name)}`)).join('');
   return `<footer class="foot"><div class="wrap"><div class="fgrid">
 <div class="fabout"><a class="fbrand" href="${pre}./"><img src="${pre}favicon.svg" alt="" width="20" height="20">웹하드인덱스</a>
 <p>공개 지표로 매일 다시 정하는 웹하드 순위</p></div>
 <div class="fcol"><h2>둘러보기</h2><ul>${a('./', '웹하드 순위')}${a('benefits.html', '혜택 모음')}</ul></div>
-${top ? `<div class="fcol"><h2>상위 업체</h2><ul>${top}</ul></div>` : ''}
 <div class="fcol"><h2>도움말</h2><ul>${a('method.html', '순위 기준')}${a('method.html#faq', '자주 묻는 질문')}`
     + `${a('terms.html', '이용 안내', 'terms')}</ul></div></div>
 <div class="fbottom"><span>© ${new Date().getUTCFullYear()} 웹하드인덱스</span>
