@@ -183,8 +183,6 @@ function webSpark(v, W = 72, H = 22) {
 }
 const useWeb = () => (R?.rows || []).some(r => (r.scores?.length || 0) < SCORE_MIN);
 
-const METRIC_NOTE = '<p>웹 순위는 공개된 웹 트래픽 순위 자료 기준이며, 숫자가 작을수록 방문이 많아요. '
-  + '<a href="../method.html">계산 기준</a></p>';
 // 최근 2주 점수 막대: 막대 높이는 5~10점 표시 척도 그대로(작은 차이를 늘리지 않음), 마지막 막대 강조
 function scoreBars(r) {
   const s = r.scores.slice(-14), n = s.length, now = s.at(-1), diff = +(now.toFixed(1) - s[0].toFixed(1)).toFixed(1);
@@ -197,7 +195,7 @@ function scoreBars(r) {
     + `<div class="wx"><span>${n}회 전</span><span class="xnow">오늘</span></div>`;
 }
 
-function page({ title, desc, body, pre = '', noindex = false, ld = null, script = true, foot = '', cur = '' }) {
+function page({ title, desc, body, pre = '', noindex = false, ld = null, script = true, cur = '' }) {
   const ac = k => (cur === k ? ' aria-current="page"' : '');
   const csp = "default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; "
     + "object-src 'none'; form-action 'none'; base-uri 'self'";
@@ -221,14 +219,22 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <a href="${pre}benefits.html"${ac('ben')}>혜택</a><a href="${pre}method.html"${ac('method')}>계산 기준</a></nav>
 <a class="brand" href="${pre}./"><img class="mark" src="${pre}favicon.svg" alt="" width="18" height="18">웹하드인덱스</a></div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="wrap">
-<div class="ftop"><a class="fbrand" href="${pre}./"><img src="${pre}favicon.svg" alt="" width="16" height="16">웹하드인덱스</a>
-<nav class="flinks" aria-label="하단 메뉴"><a href="${pre}./">순위</a><a href="${pre}benefits.html">혜택</a>
-<a href="${pre}method.html">계산 기준</a><a href="${pre}terms.html"${ac('terms')}>이용 안내</a></nav></div>
-<div class="fnote"><p>점수는 여러 공개 지표를 종합해 10점 만점으로 나타낸 참고용 점수이며 앱 평점이 아닙니다.
-혜택은 업체 공식 화면에서 다시 확인해 주세요.</p>${foot}</div>
-<p class="fcopy">© ${new Date().getUTCFullYear()} 웹하드인덱스. 콘텐츠의 무단 복제·수집을 금지합니다.</p></div></footer>
+${footer(pre, cur)}
 </body></html>`;
+}
+// 푸터: 왼쪽 소개, 오른쪽 제목 붙은 링크 묶음, 아래 저작권 줄(상단 메뉴와 다른 구성)
+function footer(pre, cur) {
+  const a = (href, label, k) => `<li><a href="${pre}${href}"${cur === k ? ' aria-current="page"' : ''}>${label}</a></li>`;
+  const top = (R?.rows || []).slice(0, 4).map(r => a(`v/${r.id}.html`, `${esc(byId(r.id).name)}`)).join('');
+  return `<footer class="foot"><div class="wrap"><div class="fgrid">
+<div class="fabout"><a class="fbrand" href="${pre}./"><img src="${pre}favicon.svg" alt="" width="20" height="20">웹하드인덱스</a>
+<p>공개 지표로 매일 다시 정하는 웹하드 순위</p></div>
+<div class="fcol"><h2>둘러보기</h2><ul>${a('./', '웹하드 순위')}${a('benefits.html', '혜택 모음')}</ul></div>
+${top ? `<div class="fcol"><h2>상위 업체</h2><ul>${top}</ul></div>` : ''}
+<div class="fcol"><h2>도움말</h2><ul>${a('method.html', '순위 기준')}${a('method.html#faq', '자주 묻는 질문')}`
+    + `${a('terms.html', '이용 안내', 'terms')}</ul></div></div>
+<div class="fbottom"><span>© ${new Date().getUTCFullYear()} 웹하드인덱스</span>
+<span>순위·점수는 참고용 정보이며 앱 평점이 아니에요. 콘텐츠의 무단 복제·수집을 금지합니다.</span></div></div></footer>`;
 }
 const write = (f, html) => fs.writeFileSync(path.join(OUT, f), html);
 const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 업체의 순위는 참고용으로 봐 주세요.</p>';
@@ -353,7 +359,7 @@ ${r?.ad ? '<p class="adbox"><span class="ad">광고·제휴</span> 이 업체의
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '웹하드 순위', item: '../' },
     { '@type': 'ListItem', position: 2, name: v.name }] };
-  write(`v/${v.id}.html`, page({ cur: 'rank', pre: '../', ld, body, foot: METRIC_NOTE,
+  write(`v/${v.id}.html`, page({ cur: 'rank', pre: '../', ld, body,
     title: `${v.name} 웹하드 순위·종합 점수와 가입 혜택 이벤트 | 웹하드인덱스`,
     desc: `${v.name}의 오늘 웹하드 순위와 10점 만점 종합 점수와 어제와 비교한 변화, 최근 순위 흐름, `
       + '웹 트래픽·앱 다운로드 지표와 가입 혜택·이벤트를 한곳에서 확인하세요.' }));
@@ -431,7 +437,7 @@ function method() {
 <section class="card"><h2>갱신과 표시</h2><ul class="small"><li>하루 한 번 순위를 새로 정해요. 마지막 갱신은 자료가 실제로 바뀐 시각이에요.</li>
 <li>점수는 업체 간 상대 비교를 10점 만점으로 나타낸 값이에요.</li>
 <li>등락 색은 오르면 빨강 ▲, 내리면 파랑 ▼이에요.</li></ul></section>
-<section class="card"><h2>자주 묻는 질문</h2><dl class="faq">${faq.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></section>
+<section class="card" id="faq"><h2>자주 묻는 질문</h2><dl class="faq">${faq.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></section>
 </div>`;
   write('method.html', page({ cur: 'method', body, ld, title: '웹하드 순위 계산 기준과 자주 묻는 질문 | 웹하드인덱스',
     desc: '웹하드인덱스가 웹하드 순위를 정하는 기준이에요. 여러 공개 지표를 매일 종합해 10점 만점 점수로 나타내는 방식과 갱신 주기, 자주 묻는 질문을 안내합니다.' }));
