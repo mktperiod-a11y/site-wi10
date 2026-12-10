@@ -269,14 +269,16 @@ function board(rows) {
     return '<section class="board" aria-label="오늘의 등락"><div class="m0"><h2>어제와 비교한 점수</h2>'
       + '<p class="first">직전 갱신과 비교해 점수가 바뀐 업체가 없어요.</p></div></section>';
   }
-  const byW = rows.filter(r => webPct(r)).sort((a, b) => webPct(b) - webPct(a));
+  const byW = rows.filter(r => Math.abs(webPct(r)) >= 0.05).sort((a, b) => webPct(b) - webPct(a));
   const li = r => `<li><a href="v/${r.id}.html">${esc(byId(r.id).name)}</a><span class="${webPct(r) > 0 ? 'u' : 'd'}">`
     + `${webPct(r) > 0 ? '▲' : '▼'}${Math.abs(webPct(r)).toFixed(1)}% `
     + `<small>(${Math.abs(r.webPrev - r.web).toLocaleString()}계단)</small></span></li>`;
   return `<section class="board" aria-label="오늘의 등락"><div class="m0"><h2>어제와 비교한 점수</h2><div class="mkt">
 <span class="u"><b>${up}</b>상승</span>
 <span class="d"><b>${dn}</b>하락</span></div></div>
-<div><h2>웹 순위 많이 오른 곳</h2><ol class="mov">${byW.filter(r => webPct(r) > 0).slice(0, 3).map(li).join('')}</ol></div>
+<div><h2>웹 순위 많이 오른 곳</h2>${byW.some(r => webPct(r) > 0)
+  ? `<ol class="mov">${byW.filter(r => webPct(r) > 0).slice(0, 3).map(li).join('')}</ol>`
+  : '<p class="first">오늘은 웹 순위가 오른 곳이 없어요.</p>'}</div>
 </section>`;
 }
 const webNote = '<p class="note">기록이 충분히 쌓이기 전까지 흐름 칸은 공개 웹 트래픽 순위로 보여 드려요.</p>';
