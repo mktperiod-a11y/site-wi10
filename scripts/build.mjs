@@ -58,7 +58,9 @@ for (const v of V) {
   LOGO[v.id] = { w: Math.round(w), h: Math.round(h) };
 }
 const logoCss = Object.entries(LOGO)
-  .map(([id, s]) => `.vend .lg-${id},.orow .lg-${id},.hid .lg-${id}{width:${s.w}px;height:${s.h}px}`).join('\n');
+  .map(([id, s]) => `.vend .lg-${id},.orow .lg-${id}{width:${s.w}px;height:${s.h}px}`
+    // 상세 제목 옆 로고는 이름 글자의 보조라 0.75배로 작게
+    + `.hid .lg-${id}{width:${Math.round(s.w * 0.75)}px;height:${Math.round(s.h * 0.75)}px}`).join('\n');
 const barCss = [...Array(101).keys()].map(k => `.bh${k}{height:${k}%}.savg.bh${k}{bottom:${k}%;height:auto}`).join('');
 const CSS = asset('site.css', Buffer.concat([fs.readFileSync('src/site.css'), Buffer.from('\n' + logoCss + '\n' + barCss + '\n')]));
 const APP = asset('app.js', fs.readFileSync('src/app.js'));
@@ -344,7 +346,7 @@ ${sd(r) ? ` <span class="c-${cls(sd(r))}">${signed(sd(r), 1)}</span>` : ''}</dd>
 <div><dt>순위 변동</dt><dd>${move(r.move)}</dd></div>
 <div><dt>웹 순위</dt><dd>${webTxt(r)} ${webStep(r)}</dd></div></dl>`;
   const hero = `<section class="hero"><p class="crumb"><a href="../">순위</a> › ${esc(v.name)}</p>
-<div class="htop"><div class="hid">${mark}<h1${hasLogo(v) ? ' class="sr"' : ''}>${esc(v.name)}</h1>${r ? `<span class="drk">${r.rank}위</span>` : ''}</div>
+<div class="htop"><div class="hid"><h1>${esc(v.name)}</h1>${mark}${r ? `<span class="drk">${r.rank}위</span>` : ''}</div>
 <a class="btn hgo" href="${goHref(v, '../')}" rel="${goRel(v)}">공식 사이트로 가기</a></div>
 ${v.affiliate ? '<p class="affnote">이 버튼은 제휴 링크예요. 이용하시면 웹하드인덱스가 수수료를 받을 수 있어요.</p>' : ''}
 ${stats}
