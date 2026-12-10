@@ -396,8 +396,12 @@ function benefits() {
   const order = R ? R.rows.map(r => [r.id, r.rank]) : V.map((v, i) => [v.id, i + 1]);
   // 확인된 항목만 한 줄씩. 없으면 PC는 '–', 휴대폰은 줄을 숨긴다.
   const cell = (list, k, label) => {
-    const xs = list.filter(b => b.kind === k).map(b => `<span class="b-i">${benText(b)}</span>`).join('');
-    return `<td class="b-c${xs ? '' : ' none'}"><span class="b-l">${label}</span><span class="b-t">${xs || '<span class="eq">–</span>'}</span></td>`;
+    // 숫자(금액·포인트·횟수)는 굵게. 엔티티(&#39; 등) 안의 숫자는 건드리지 않음.
+    const em = t => t.replace(/(?<![#\w&])\d[\d,]*(?:\.\d+)?(?:%|BP|P|원|장|배|일|개월)?/g, m => `<b>${m}</b>`);
+    const its = list.filter(b => b.kind === k);
+    const xs = its.map(b => `<span class="b-i">${em(benText(b))}</span>`).join('');
+    return `<td class="b-c${xs ? '' : ' none'}"><span class="b-l">${label}</span>`
+      + `<span class="b-t${its.length > 1 ? ' multi' : ''}">${xs || '<span class="eq">–</span>'}</span></td>`;
   };
   const rows = order.map(([id, rank]) => {
     const v = byId(id), list = visible(id);
