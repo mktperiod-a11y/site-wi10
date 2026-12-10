@@ -59,8 +59,8 @@ for (const v of V) {
 }
 const logoCss = Object.entries(LOGO)
   .map(([id, s]) => `.vend .lg-${id},.orow .lg-${id}{width:${s.w}px;height:${s.h}px}`
-    // 상세 제목 옆 로고는 이름 글자의 보조라 0.75배로 작게
-    + `.hid .lg-${id}{width:${Math.round(s.w * 0.75)}px;height:${Math.round(s.h * 0.75)}px}`).join('\n');
+    // 상세 제목 옆 로고는 이름 글자의 보조라 0.5배로 작게
+    + `.hid .lg-${id}{width:${Math.round(s.w * 0.5)}px;height:${Math.round(s.h * 0.5)}px}`).join('\n');
 const barCss = [...Array(101).keys()].map(k => `.bh${k}{height:${k}%}.savg.bh${k}{bottom:${k}%;height:auto}`).join('');
 const CSS = asset('site.css', Buffer.concat([fs.readFileSync('src/site.css'), Buffer.from('\n' + logoCss + '\n' + barCss + '\n')]));
 const APP = asset('app.js', fs.readFileSync('src/app.js'));
