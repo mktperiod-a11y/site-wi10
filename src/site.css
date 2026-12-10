@@ -473,3 +473,11 @@ border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 @media (min-width:761px){.board{grid-template-columns:160px minmax(0,1fr);gap:0 32px;align-items:start}
 .board .m0{grid-column:auto}}
 @media (max-width:420px){.mov li:nth-child(n+2){display:flex}}
+/* 하단 이용 안내 링크(약한 위계)와 이용 안내 페이지 */
+.foot .flinks{margin:10px 0 0}
+.foot .flinks a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:44px}
+.foot .flinks a[aria-current=page]{color:var(--ink)}
+.terms h2{font-size:15px;margin:0 0 6px}
+.terms h2:not(:first-child){margin-top:20px}
+.terms p{margin:0;line-height:1.7}
+.terms .tdate{margin-top:24px;color:var(--muted)}

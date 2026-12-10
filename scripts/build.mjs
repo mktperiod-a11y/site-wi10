@@ -166,7 +166,7 @@ function webChart(v) {
     + `<div class="cbig">${now.toLocaleString()}<small>위</small></div>${chg}</div>`
     + lineSvg(avg.map(r => pct(-Math.log10(r))), avg)
     + `<div class="wx"><span>${md(weeks[0][0])}</span><span class="xnow">이번 주</span></div>`
-    + '<p class="small">위로 갈수록 방문이 많아요 · 출처 Tranco 공개 목록</p>';
+    + '<p class="small">위로 갈수록 방문이 많아요 · 공개 웹 트래픽 순위 자료 기준</p>';
 }
 
 // 점수 기록이 7회 미만이면 최근 14일 웹 순위 실측(Tranco)으로 흐름을 보여 준다. 위로 갈수록 상위.
@@ -183,8 +183,8 @@ function webSpark(v, W = 72, H = 22) {
 }
 const useWeb = () => (R?.rows || []).some(r => (r.scores?.length || 0) < SCORE_MIN);
 
-const METRIC_NOTE = '<p>웹 순위: Tranco 목록의 등록 도메인 순위로, 숫자가 작을수록 방문이 많아요. '
-  + 'Play 다운로드: Google Play 한국 기준 다운로드 구간의 하한값이에요. <a href="../method.html">계산 기준</a></p>';
+const METRIC_NOTE = '<p>웹 순위는 공개된 웹 트래픽 순위 자료 기준이며, 숫자가 작을수록 방문이 많아요. '
+  + '<a href="../method.html">계산 기준</a></p>';
 // 최근 2주 점수 막대: 막대 높이는 5~10점 표시 척도 그대로(작은 차이를 늘리지 않음), 마지막 막대 강조
 function scoreBars(r) {
   const s = r.scores.slice(-14), n = s.length, now = s.at(-1), diff = +(now.toFixed(1) - s[0].toFixed(1)).toFixed(1);
@@ -221,12 +221,12 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <a href="${pre}benefits.html"${ac('ben')}>혜택</a><a href="${pre}method.html"${ac('method')}>계산 기준</a></nav>
 <a class="brand" href="${pre}./"><img class="mark" src="${pre}favicon.svg" alt="" width="18" height="18">웹하드인덱스</a></div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="wrap">점수는 공개 지표(웹 트래픽 순위·Google Play 다운로드 구간 등)를
-10점 만점으로 환산한 종합 점수이며 앱 평점이 아닙니다. 혜택은 업체 공식 화면에서 다시 확인해 주세요.${foot}</div></footer>
+<footer class="foot"><div class="wrap">점수는 여러 공개 지표를 종합해 10점 만점으로 나타낸 참고용 점수이며 앱 평점이 아닙니다.
+혜택은 업체 공식 화면에서 다시 확인해 주세요.${foot}<p class="flinks"><a href="${pre}terms.html"${ac('terms')}>이용 안내</a></p></div></footer>
 </body></html>`;
 }
 const write = (f, html) => fs.writeFileSync(path.join(OUT, f), html);
-const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 업체는 운영 기준을 일부 더한 참고 순위예요.</p>';
+const adNote = '<p class="note"><span class="ad">광고·제휴</span> 표시 업체의 순위는 참고용으로 봐 주세요.</p>';
 
 function statusLine() {
   if (!R) return '<p class="status stale" role="status"><span><span class="dot"></span><b>갱신 준비 중</b></span></p>';
@@ -261,10 +261,10 @@ function board(rows) {
 <div><h2>웹 순위 많이 오른 곳</h2><ol class="mov">${byW.filter(r => webPct(r) > 0).slice(0, 3).map(li).join('')}</ol></div>
 </section>`;
 }
-const webNote = '<p class="note">점수 기록이 1주일치 쌓이기 전까지 흐름 칸은 실측 웹 순위(Tranco)로 보여 드려요.</p>';
+const webNote = '<p class="note">기록이 충분히 쌓이기 전까지 흐름 칸은 공개 웹 트래픽 순위로 보여 드려요.</p>';
 const replayNote = () => (R?.replayedUntil
-  ? `<p class="note">${+R.replayedUntil.slice(5, 7)}/${+R.replayedUntil.slice(8, 10)}까지의 흐름은 첫 집계 전이라 `
-    + '과거 웹 순위와 현재 다운로드 구간으로 다시 계산한 값이에요.</p>' : '');
+  ? `<p class="note">${+R.replayedUntil.slice(5, 7)}/${+R.replayedUntil.slice(8, 10)}까지의 흐름은 서비스 시작 전이라 `
+    + '공개 자료로 추정한 값이에요.</p>' : '');
 const pendNote = p => `<p class="note">새로 추가된 ${p.map(id => esc(byId(id)?.name || id)).join(', ')}은(는) `
   + '데이터가 모이면 순위에 들어가요.</p>';
 function home() {
@@ -328,7 +328,7 @@ ${sd(r) ? ` <span class="c-${cls(sd(r))}">${signed(sd(r), 1)}</span>` : ''}</dd>
 <a class="btn hgo" href="${goHref(v, '../')}" rel="${goRel(v)}">공식 사이트로 가기</a></div>
 ${v.affiliate ? '<p class="affnote">이 버튼은 제휴 링크예요. 이용하시면 웹하드인덱스가 수수료를 받을 수 있어요.</p>' : ''}
 ${stats}
-${r?.ad ? '<p class="adbox"><span class="ad">광고·제휴</span> 이 업체의 오늘 순위에는 운영 기준이 일부 더해졌어요. 참고 순위로 봐 주세요.</p>' : ''}
+${r?.ad ? '<p class="adbox"><span class="ad">광고·제휴</span> 이 업체의 오늘 순위는 참고용으로 봐 주세요.</p>' : ''}
 <div class="hben"><h2>가입 혜택·이벤트</h2>${benHtml}</div></section>`;
   const enough = r && r.history.length >= SCORE_MIN;
   const trend = `<div class="dgrid${enough ? '' : ' one'}"><section class="card ccard">${webChart(v)}</section>`
@@ -410,26 +410,49 @@ function benefits() {
 // ── 계산 기준 + FAQ ───────────────────────────────────
 function method() {
   const faq = [
-    ['점수는 앱 평점인가요?', '아니요. 공개 지표를 계산해 10점 만점으로 환산한 종합 점수이며 앱 마켓 평점과 다릅니다.'],
-    ['얼마나 자주 바뀌나요?', '하루 1회 지표를 수집하고 순위를 다시 계산합니다. 실시간 순위가 아닙니다.'],
-    ['수집에 실패하면 어떻게 되나요?', '직전 값을 그대로 쓰고 실패 사실을 기록합니다. 직전 값도 없으면 다른 업체의 중앙값으로 대신하고 기록을 남깁니다.'],
-    ['광고·제휴 표시는 무엇인가요?', '운영 기준을 일부 더한 날에만 해당 업체에 붙는 표시입니다. 그날 순위는 참고 순위로 봐 주세요.'],
+    ['점수는 앱 평점인가요?', '아니요. 여러 공개 지표를 종합해 10점 만점으로 나타낸 참고용 점수이며 앱 마켓 평점과 다릅니다.'],
+    ['얼마나 자주 바뀌나요?', '하루 한 번 자료를 모아 순위를 다시 정합니다. 실시간 순위가 아닙니다.'],
+    ['자료를 받지 못한 날은 어떻게 되나요?', '이전에 확인한 자료 등을 활용해 순위가 크게 흔들리지 않도록 처리하고, 그 사실을 내부에 기록합니다.'],
+    ['광고·제휴 표시는 무엇인가요?', '운영상 기준이 반영된 업체에 붙는 표시입니다. 표시가 있는 날의 순위는 참고용으로 봐 주세요.'],
   ];
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => (
     { '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   const body = `<div class="wrap narrow"><h1>웹하드 순위 계산 기준</h1>
-<section class="card"><h2>계산 순서</h2><ol class="small"><li>지표마다 업체 간 비교가 가능한 값으로 바꿔요.</li>
-<li>지표별 비중을 곱해 더하고, 하루 사이 급격한 출렁임을 줄이도록 직전 점수와 섞어요.</li>
-<li>전체 업체를 다시 줄 세우고 직전 순위와 비교해 ▲▼·NEW를 표시해요.</li>
-<li>같은 입력이면 항상 같은 결과가 나와요. 무작위 값은 쓰지 않아요.</li></ol>
-<p class="small">웹 순위 데이터 출처: Tranco (tranco-list.eu)</p></section>
-<section class="card"><h2>갱신과 표시</h2><ul class="small"><li>매일 1회 수집·계산해요. 마지막 갱신은 데이터가 실제로 바뀐 시각이에요.</li>
-<li>점수는 업체 간 상대 점수를 5~10점 범위로 환산한 값이고, 소수 첫째 자리까지 보여 줘요. 점수가 같게 보여도 순서는 내부 계산값과 미리 정해 둔 동점 규칙으로 정해요.</li>
+<section class="card"><h2>순위를 정하는 방식</h2><ul class="small">
+<li>웹 방문량, 앱 이용 규모 등 누구나 확인할 수 있는 공개 지표를 종합해 순위를 정해요.</li>
+<li>하루 사이 일시적인 변동이 순위를 크게 흔들지 않도록 최근 흐름을 함께 반영해요.</li>
+<li>같은 자료라면 언제나 같은 결과가 나오며, 무작위 요소는 쓰지 않아요.</li>
+<li>지표별 세부 비중과 계산식은 공정한 운영을 위해 공개하지 않아요.</li></ul></section>
+<section class="card"><h2>갱신과 표시</h2><ul class="small"><li>하루 한 번 순위를 새로 정해요. 마지막 갱신은 자료가 실제로 바뀐 시각이에요.</li>
+<li>점수는 업체 간 상대 비교를 10점 만점으로 나타낸 값이에요.</li>
 <li>등락 색은 오르면 빨강 ▲, 내리면 파랑 ▼이에요.</li></ul></section>
 <section class="card"><h2>자주 묻는 질문</h2><dl class="faq">${faq.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></section>
 </div>`;
-  write('method.html', page({ cur: 'method', body, ld, title: '웹하드 순위 계산 기준과 지표 설명, 자주 묻는 질문 | 웹하드인덱스',
-    desc: '웹하드인덱스가 순위를 매기는 방법이에요. 웹 트래픽 순위, 구글 플레이 앱 다운로드 구간을 매일 수집해 10점 만점 종합 점수로 환산하는 과정을 설명합니다.' }));
+  write('method.html', page({ cur: 'method', body, ld, title: '웹하드 순위 계산 기준과 자주 묻는 질문 | 웹하드인덱스',
+    desc: '웹하드인덱스가 웹하드 순위를 정하는 기준이에요. 여러 공개 지표를 매일 종합해 10점 만점 점수로 나타내는 방식과 갱신 주기, 자주 묻는 질문을 안내합니다.' }));
+}
+
+// ── 이용 안내 ─────────────────────────────────────────
+function terms() {
+  const items = [
+    ['정보의 성격', '웹하드인덱스의 순위·점수·혜택 정보는 공개 자료를 바탕으로 정리한 참고용 정보예요. '
+      + '정확성과 최신성을 위해 노력하지만, 내용의 완전성이나 특정 목적에의 적합성을 보장하지 않아요.'],
+    ['서비스 선택', '웹하드 서비스의 가입과 이용은 이용자 본인의 판단과 책임으로 결정해 주세요. '
+      + '웹하드인덱스는 이용자와 각 업체 사이의 거래나 분쟁에 관여하지 않아요.'],
+    ['업체 이용 조건', '요금, 혜택, 이벤트, 환불 등 자세한 이용 조건은 각 업체의 공식 안내와 약관을 따라요. '
+      + '혜택은 예고 없이 바뀌거나 끝날 수 있으니 이용 전에 공식 화면에서 확인해 주세요.'],
+    ['외부 사이트', '바로가기로 이동한 업체 사이트는 웹하드인덱스가 운영하지 않으며, 이동 후에는 해당 업체의 정책이 적용돼요.'],
+    ['무단 이용 금지', '이 사이트의 순위, 점수, 문구, 디자인, 화면 구성, 데이터 등 모든 콘텐츠는 웹하드인덱스에 권리가 있어요. '
+      + '사전 허락 없이 복제·배포·수정하거나, 자동화 도구로 수집(크롤링·스크래핑)하거나, '
+      + '이를 이용해 같거나 비슷한 서비스를 만드는 행위를 금지해요.'],
+    ['안내의 변경', '이 안내는 서비스 운영에 따라 바뀔 수 있으며, 바뀐 내용은 이 페이지에 게시한 때부터 적용돼요.'],
+  ];
+  const body = `<div class="wrap narrow"><h1>이용 안내</h1>
+<section class="card terms">${items.map(([h, t]) => `<h2>${h}</h2><p class="small">${t}</p>`).join('\n')}
+<p class="small tdate">시행일 2026년 12월 10일</p></section></div>`;
+  write('terms.html', page({ cur: 'terms', body, title: '이용 안내 - 정보 활용 범위와 유의 사항 | 웹하드인덱스',
+    desc: '웹하드인덱스의 순위·점수·혜택 정보는 참고용이에요. 서비스 선택과 업체 이용 조건, 외부 사이트 이동, '
+      + '콘텐츠 무단 복제·수집 금지 등 이용 시 알아 둘 내용을 안내합니다.' }));
 }
 
 function notFound() {
@@ -443,6 +466,7 @@ V.forEach(detail);
 V.forEach(goPage);
 benefits();
 method();
+terms();
 notFound();
 fs.copyFileSync('assets/fonts/Pretendard-LICENSE.txt', `${OUT}/f/LICENSE.txt`);
-console.log('built', R ? `rows=${R.rows.length}` : 'no results', 'pages', V.length * 2 + 4);
+console.log('built', R ? `rows=${R.rows.length}` : 'no results', 'pages', V.length * 2 + 5);
