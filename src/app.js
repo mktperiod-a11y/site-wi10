@@ -86,17 +86,41 @@
       empty.hidden = n > 0;
     });
     // 혜택 정렬: 순위순 / 혜택순(가입 포인트 큰 순, 같으면 순위순)
-    var sel = document.getElementById('bsort');
-    if (sel) {
-      sel.parentNode.hidden = false;
-      sel.addEventListener('change', function () {
+    var sb = document.getElementById('bsort');
+    if (sb) {
+      var bwrap = sb.parentNode, menu = document.getElementById('bsortm');
+      var items = Array.prototype.slice.call(menu.querySelectorAll('button'));
+      bwrap.hidden = false;
+      var setOpen = function (v) { menu.hidden = !v; sb.setAttribute('aria-expanded', v); };
+      var focusCur = function () { (menu.querySelector('[aria-checked="true"]') || items[0]).focus(); };
+      var apply = function (val) {
         var body = document.querySelector('.btab tbody');
         var rs = Array.prototype.slice.call(body.rows);
         rs.sort(function (a, b) {
-          return (sel.value === 'pt' ? b.dataset.pt - a.dataset.pt : 0) || a.dataset.rank - b.dataset.rank;
+          return (val === 'pt' ? b.dataset.pt - a.dataset.pt : 0) || a.dataset.rank - b.dataset.rank;
         });
         rs.forEach(function (r) { body.appendChild(r); });
+        items.forEach(function (x) {
+          x.setAttribute('aria-checked', x.dataset.v === val);
+          if (x.dataset.v === val) sb.querySelector('.bv').textContent = x.textContent;
+        });
+      };
+      sb.addEventListener('click', function () { var o = menu.hidden; setOpen(o); if (o) focusCur(); });
+      sb.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); focusCur(); }
       });
+      menu.addEventListener('click', function (e) {
+        var x = e.target.closest('button'); if (!x) return;
+        apply(x.dataset.v); setOpen(false); sb.focus();
+      });
+      menu.addEventListener('keydown', function (e) {
+        var i = items.indexOf(document.activeElement), n = items.length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n].focus();
+        } else if (e.key === 'Escape') { setOpen(false); sb.focus(); }
+        else if (e.key === 'Tab') setOpen(false);
+      });
+      document.addEventListener('click', function (e) { if (!bwrap.contains(e.target)) setOpen(false); });
     }
     // 혜택 줄의 링크 밖을 누르면 업체 상세로
     var bt = document.querySelector('.btab tbody');

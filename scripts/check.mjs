@@ -100,7 +100,7 @@ for (const v of VS) {
     if (r.want !== r.shown) fails.push(`혜택 필터(${f}) 보이는 줄 ${r.shown} ≠ 조건 ${r.want}`);
   }
   await p.click('.filters button[data-f=""]');
-  const order = async v => { await p.selectOption('#bsort', v);
+  const order = async v => { await p.click('#bsort'); await p.click(`#bsortm [data-v="${v}"]`);
     return p.$$eval('.btab tbody tr', rs => rs.map(r => [+r.dataset.rank, +r.dataset.pt])); };
   const byPt = await order('pt'), byRank = await order('rank');
   if (byPt.some((x, i) => i && (byPt[i - 1][1] < x[1] || (byPt[i - 1][1] === x[1] && byPt[i - 1][0] > x[0]))))
