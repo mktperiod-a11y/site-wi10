@@ -89,6 +89,8 @@ const visible = id => (B[id] || [])
   .filter(b => b.status !== 'ended' && !(b.expiresAt && b.expiresAt < todayKst()));
 // display는 원문 단위를 풀어 쓴 표기(예: B → 보너스포인트). 원문 text는 그대로 보존한다.
 const benText = b => esc(b.display || b.text);
+// 숫자(금액·포인트·횟수)는 굵게. 엔티티(&#39; 등) 안의 숫자는 건드리지 않음.
+const em = t => t.replace(/(?<![#\w&])\d[\d,]*(?:\.\d+)?(?:%|BP|P|원|장|배|일|개월)?/g, m => `<b>${m}</b>`);
 const cls = x => (x > 0 ? 'up' : x < 0 ? 'dn' : 'eq');
 const signed = (x, d) => (x > 0 ? '▲' : x < 0 ? '▼' : '') + Math.abs(x).toFixed(d);
 const pct = x => {
@@ -303,7 +305,7 @@ function home() {
 <td class="num sc">${shown[i]}<small>/10</small></td>
 <td class="num c-web fl-${cls(webPct(r))}">${webTxt(r)}${webStep(r)}</td>
 <td class="c-sp">${useWeb() ? webSpark(v) : spark(r.scores)}</td>
-<td class="ben c-ben">${b0 ? `<span class="bchip">${benText(b0)}</span>` : '<span class="eq">미확인</span>'}</td>
+<td class="ben c-ben">${b0 ? `<span class="bchip">${em(benText(b0))}</span>` : '<span class="eq">미확인</span>'}</td>
 <td class="c-go">${affTag(v)}<a class="visit" href="${goHref(v)}" rel="${goRel(v)}">
 바로가기<span class="sr"> ${esc(v.name)} 공식 사이트</span></a></td></tr>`;
   }).join('\n');
@@ -335,7 +337,7 @@ function detail(v) {
   const mark = hasLogo(v) ? `<img class="dlogo lg-${v.id}" src="../i/l-${v.id}.webp" alt="" `
     + `width="${LOGO[v.id].w}" height="${LOGO[v.id].h}">` : icon(v, '../', 56);
   const benHtml = ben.length ? `<ul class="blist">${ben.map(b => `<li><span class="kind">${b.kind === 'join' ? '가입' : '이벤트'}</span>`
-    + `<span>${benText(b)}${b.conditions ? `<span class="small"> · ${esc(b.conditions)}</span>` : ''}</span></li>`).join('')}</ul>`
+    + `<span>${em(benText(b))}${b.conditions ? `<span class="small"> · ${esc(b.conditions)}</span>` : ''}</span></li>`).join('')}</ul>`
     : '<p class="eq">확인된 혜택 정보가 없어요.</p>';
   const stats = !r ? '<p class="eq">아직 순위가 계산되지 않았어요.</p>' : `<dl class="hstats">
 <div><dt>점수</dt><dd><b>${SHOWN[r.id]}</b><small>/10</small>
@@ -397,8 +399,6 @@ function benefits() {
   const order = R ? R.rows.map(r => [r.id, r.rank]) : V.map((v, i) => [v.id, i + 1]);
   // 확인된 항목만 한 줄씩. 없으면 PC는 '–', 휴대폰은 줄을 숨긴다.
   const cell = (list, k, label) => {
-    // 숫자(금액·포인트·횟수)는 굵게. 엔티티(&#39; 등) 안의 숫자는 건드리지 않음.
-    const em = t => t.replace(/(?<![#\w&])\d[\d,]*(?:\.\d+)?(?:%|BP|P|원|장|배|일|개월)?/g, m => `<b>${m}</b>`);
     const its = list.filter(b => b.kind === k);
     const xs = its.map(b => `<span class="b-i">${em(benText(b))}</span>`).join('');
     return `<td class="b-c${xs ? '' : ' none'}"><span class="b-l">${label}</span>`

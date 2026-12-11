@@ -534,3 +534,35 @@ background:var(--green-soft);color:var(--green-ink);font-size:13px;font-weight:7
 @media (max-width:380px){.brand{min-width:44px;justify-content:flex-end}.brand img.mark{width:22px;height:22px}
 .brand .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (max-width:340px){.bar .nav a{min-width:40px}.bar .nav a.util{margin-left:0;padding:0 0 0 8px}.bar .nav a.util::before{left:1px}}
+/* ===== 순위 행 정리: 순위 숫자 진하게, 1~3위 배지, 혜택 숫자 강조 ===== */
+#rank td.rk span{color:var(--ink);font-weight:800}
+.top td.rk span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+background:var(--green-soft);color:var(--green-ink);font-size:15px}
+.bchip,.top .bchip{color:#4e5968;font-weight:500}
+.bchip b{color:var(--ink);font-weight:700}
+/* 모바일: 윗줄(순위·로고·점수·바로가기) + 아랫줄(변동·혜택) */
+@media (max-width:760px){
+#rank tbody tr,#rank tbody tr+tr{grid-template-columns:30px minmax(0,1fr) auto auto;
+grid-template-areas:"rk vend sc go" "mv ben ben ben";column-gap:10px;row-gap:0;padding-top:12px;padding-bottom:12px;align-items:center}
+#rank td.rk{justify-self:center;font-size:16px}
+#rank td.mv{justify-self:center;align-self:start;font-size:12px;font-weight:600;line-height:20px}
+#rank td.c-ben{align-self:start;line-height:20px}
+#rank .bchip{font-size:13px}
+#rank td.sc{font-size:18px}
+#rank td.c-go .visit{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+#rank .vend .wl img{zoom:.85}
+}
+@media (max-width:360px){#rank .vend .wl img{zoom:.75}#rank td.c-go .visit{padding:0 10px}
+#rank tbody tr,#rank tbody tr+tr{column-gap:8px}}
+@media (max-width:760px){
+#rank td.rk{text-align:center}
+/* 변동 없음(–)은 휴대폰에서 글자만 숨김(화면 읽기용 '변동 없음'은 유지), 변동 있을 때만 ▲▼ */
+#rank td.mv .eq{font-size:0}
+}
+/* 모바일 홈: 제목 → 갱신 시각 → 목록으로 묶고, 마지막 카드와 푸터 사이 빈 공간 줄이기 */
+@media (max-width:760px){
+.home h1{order:0;margin-top:16px}
+.home .status{order:1;padding-top:6px}
+.foot{margin-top:32px}
+}
+#rank td.rk{text-align:center}
