@@ -77,9 +77,11 @@ const icon = (v, pre = '', size = 24) => fs.existsSync(`assets/icons/${v.id}.web
   ? `<img src="${pre}i/i-${v.id}.webp" alt="" width="${size}" height="${size}" loading="lazy">`
   : `<span class="ini" aria-hidden="true">${esc(v.name[0])}</span>`;
 // 순위표·혜택표 업체 표시: 공식 PC 로고가 있으면 로고(대체텍스트=업체명), 없으면 아이콘+업체명
-const brand = (v, href, pre = '') => hasLogo(v)
-  ? `<a class="nm wl" href="${href}"><img class="lg-${v.id}" src="${pre}i/l-${v.id}.webp" alt="${esc(v.name)}" `
-    + `width="${LOGO[v.id].w}" height="${LOGO[v.id].h}" loading="lazy"></a>`
+// textName: 로고 그림 대신 숨은 글자로 이름을 남긴다(글자만 읽는 도구·복사에도 업체명이 남게).
+// 그림 이름은 비워서 화면 읽기 프로그램이 두 번 읽지 않게 한다.
+const brand = (v, href, pre = '', textName = false) => hasLogo(v)
+  ? `<a class="nm wl" href="${href}"><img class="lg-${v.id}" src="${pre}i/l-${v.id}.webp" alt="${textName ? '' : esc(v.name)}" `
+    + `width="${LOGO[v.id].w}" height="${LOGO[v.id].h}" loading="lazy">${textName ? `<span class="sr">${esc(v.name)}</span>` : ''}</a>`
   : `<span class="vin">${icon(v, pre)}<a class="nm" href="${href}">${esc(v.name)}</a></span>`;
 // 이동 링크: 제휴 주소가 있으면 sponsored와 고지를 자동으로 붙이고, 없으면 뺀다.
 const goHref = (v, pre = '') => `${pre}go/${v.id}/`;
@@ -389,7 +391,7 @@ function benefits() {
     const pt = Math.max(0, ...list.filter(b => b.kind === 'join')
       .map(b => (/([\d,]+)\s*(?:BP|B|P)\b/.exec(b.text) || [0, '0'])[1].replace(/,/g, '') * 1));
     return `<tr data-k="${[...new Set(list.map(b => b.kind))].join(' ')}" data-rank="${rank}" data-pt="${pt}" data-href="v/${id}.html">`
-      + `<td class="b-rk">${rank}</td><td class="b-v"><div class="vend">${brand(v, `v/${id}.html`)}</div></td>`
+      + `<td class="b-rk">${rank}</td><td class="b-v"><div class="vend">${brand(v, `v/${id}.html`, '', true)}</div></td>`
       + cell(list, 'join', '혜택') + cell(list, 'event', '이벤트') + '</tr>';
   }).join('\n');
   const body = `<div class="wrap"><h1>웹하드 가입 혜택·이벤트 모음</h1>
